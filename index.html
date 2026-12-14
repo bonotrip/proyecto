@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LastMinuteTours – Especificación Técnica y Funcional v3.0</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; font-size: 14px; color: #1a1a1a; background: #f5f5f0; }
+.cover { background: #0a3d2e; color: white; padding: 52px 44px 44px; }
+.cover h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+.cover .subtitle { font-size: 14px; color: #7ecba8; margin-bottom: 24px; }
+.cover .meta { display: flex; gap: 24px; flex-wrap: wrap; }
+.cover .meta-item label { color: #7ecba8; display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+.cover .meta-item span { font-size: 12px; }
+.cover .vision { margin-top: 24px; background: rgba(255,255,255,0.08); border-left: 3px solid #0a9960; padding: 12px 16px; border-radius: 0 6px 6px 0; font-size: 12px; color: rgba(255,255,255,0.85); font-style: italic; line-height: 1.7; }
+.toc { background: white; border-left: 4px solid #0a9960; margin: 16px 18px 0; padding: 20px 24px; border-radius: 4px; }
+.toc h2 { font-size: 12px; font-weight: 700; color: #0a3d2e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }
+.toc li { font-size: 12px; color: #333; margin-bottom: 4px; list-style: none; }
+.toc li a { color: #0a6640; text-decoration: none; }
+.toc li .num { color: #0a9960; font-weight: 700; margin-right: 5px; }
+.section { background: white; margin: 12px 18px; padding: 26px 30px; border-radius: 4px; border-top: 3px solid #0a9960; }
+.section-number { font-size: 10px; font-weight: 700; color: #0a9960; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; }
+.section h2 { font-size: 19px; font-weight: 700; color: #0a3d2e; margin-bottom: 16px; }
+.section h3 { font-size: 14px; font-weight: 700; color: #0a3d2e; margin: 20px 0 9px; border-bottom: 1px solid #e5e5e5; padding-bottom: 4px; }
+.section h4 { font-size: 13px; font-weight: 700; color: #1a1a1a; margin: 13px 0 6px; }
+.section p { line-height: 1.7; color: #333; margin-bottom: 9px; font-size: 13px; }
+.callout { background: #f0faf5; border-left: 3px solid #0a9960; padding: 11px 15px; margin: 12px 0; border-radius: 0 4px 4px 0; font-size: 12px; line-height: 1.6; }
+.callout.amber { background: #fffbf0; border-color: #d4890a; }
+.callout.blue { background: #f0f5ff; border-color: #2060cc; }
+.callout.red { background: #fff0f0; border-color: #cc2020; }
+.callout strong { display: block; margin-bottom: 4px; font-size: 12px; color: #0a3d2e; }
+.callout.amber strong { color: #7a4f00; }
+.callout.blue strong { color: #0a2060; }
+.callout.red strong { color: #880000; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }
+th { background: #0a3d2e; color: white; padding: 8px 11px; text-align: left; font-weight: 600; font-size: 11px; }
+td { padding: 7px 11px; border-bottom: 1px solid #e8e8e8; vertical-align: top; line-height: 1.5; }
+tr:nth-child(even) td { background: #f9f9f7; }
+.badge { display: inline-block; padding: 2px 7px; border-radius: 9px; font-size: 10px; font-weight: 700; }
+.badge.req { background: #fde8e8; color: #b00020; }
+.badge.opt { background: #e8f5ff; color: #006099; }
+.badge.p1 { background: #e8fdf0; color: #006030; }
+.badge.p2 { background: #fff3e0; color: #7a4000; }
+.badge.p3 { background: #f0e8ff; color: #5000a0; }
+.wireframe-container { background: #efefea; border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 16px 0; }
+.wireframe-label { font-size: 10px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.mobile-frame { width: 248px; background: white; border: 2px solid #333; border-radius: 20px; overflow: hidden; margin: 0 auto; box-shadow: 0 5px 18px rgba(0,0,0,0.16); }
+.mobile-notch { height: 16px; background: #333; display: flex; align-items: center; justify-content: center; }
+.mobile-notch div { width: 40px; height: 6px; background: #555; border-radius: 3px; }
+.desktop-frame { background: white; border: 1px solid #ccc; border-radius: 5px; overflow: hidden; box-shadow: 0 3px 9px rgba(0,0,0,0.09); }
+.desktop-topbar { height: 24px; background: #e8e8e8; display: flex; align-items: center; padding: 0 9px; gap: 5px; }
+.desktop-topbar .dot { width: 8px; height: 8px; border-radius: 50%; }
+.ui-navbar { background: #0a3d2e; color: white; padding: 8px 11px; display: flex; align-items: center; justify-content: space-between; }
+.ui-navbar .logo { font-weight: 700; font-size: 12px; }
+.ui-hero { background: linear-gradient(135deg, #0a3d2e 0%, #1a7a50 100%); color: white; padding: 18px 11px 14px; }
+.ui-hero .tagline { font-size: 9px; color: #7ecba8; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 1px; }
+.ui-hero h2 { font-size: 15px; font-weight: 700; margin-bottom: 5px; line-height: 1.3; }
+.ui-hero p { font-size: 9px; color: rgba(255,255,255,0.8); margin-bottom: 9px; }
+.ui-search { background: white; border-radius: 6px; padding: 6px 9px; display: flex; align-items: center; gap: 5px; }
+.ui-search div { flex: 1; font-size: 10px; color: #aaa; }
+.ui-search button { background: #0a9960; color: white; border: none; border-radius: 4px; padding: 4px 8px; font-size: 9px; font-weight: 600; }
+.ui-discount-bar { background: #fff8e1; border-bottom: 1px solid #ffd54f; padding: 6px 11px; display: flex; align-items: center; gap: 6px; }
+.ui-discount-bar .text strong { display: block; font-size: 10px; color: #333; }
+.ui-discount-bar .text span { font-size: 9px; color: #777; }
+.ui-discount-bar input { border: 1px solid #ffc107; border-radius: 3px; padding: 3px 5px; font-size: 9px; width: 65px; }
+.ui-discount-bar button { background: #ff9800; color: white; border: none; border-radius: 3px; padding: 3px 6px; font-size: 9px; font-weight: 700; }
+.ui-categories { padding: 9px 11px; }
+.ui-categories h4 { font-size: 10px; font-weight: 700; margin-bottom: 6px; }
+.cat-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.cat-pill { background: #f0faf5; border: 1px solid #a8e8c8; color: #0a6640; border-radius: 12px; padding: 3px 8px; font-size: 9px; font-weight: 600; }
+.tour-card { margin: 0 11px 9px; border: 1px solid #e8e8e8; border-radius: 9px; overflow: hidden; background: white; }
+.tour-card .card-img { height: 72px; background: linear-gradient(135deg, #1a7a50, #0a3d2e); display: flex; align-items: center; justify-content: center; position: relative; }
+.tour-card .card-img .img-label { color: rgba(255,255,255,0.35); font-size: 9px; }
+.tour-card .card-img .badge-card { position: absolute; top: 5px; right: 5px; background: #e53935; color: white; font-size: 9px; font-weight: 700; padding: 2px 5px; border-radius: 7px; }
+.tour-card .card-body { padding: 7px 9px; }
+.tour-card .card-title { font-size: 11px; font-weight: 700; margin-bottom: 2px; }
+.tour-card .card-meta { font-size: 9px; color: #888; margin-bottom: 5px; }
+.tour-card .card-footer { display: flex; align-items: center; justify-content: space-between; }
+.tour-card .price { font-size: 13px; font-weight: 700; color: #0a6640; }
+.tour-card .price span { font-size: 9px; color: #aaa; text-decoration: line-through; }
+.tour-card .btn-book { background: #0a9960; color: white; border: none; border-radius: 12px; padding: 4px 10px; font-size: 9px; font-weight: 600; }
+.ui-section-title { padding: 9px 11px 5px; }
+.ui-section-title h3 { font-size: 12px; font-weight: 700; }
+.ui-section-title p { font-size: 9px; color: #888; margin-top: 1px; }
+.ui-bottom-nav { background: white; border-top: 1px solid #e8e8e8; display: flex; }
+.ui-bottom-nav .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 5px 2px; font-size: 7px; color: #aaa; }
+.ui-bottom-nav .nav-item.active { color: #0a9960; }
+.ui-bottom-nav .nav-item .icon { font-size: 14px; margin-bottom: 1px; }
+.admin-sidebar { width: 158px; background: #1a1a2e; color: white; padding: 12px 0; flex-shrink: 0; }
+.admin-sidebar .logo { padding: 0 12px 11px; font-weight: 700; font-size: 11px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.admin-sidebar .logo span { color: #0a9960; }
+.admin-menu { list-style: none; padding: 9px 0; }
+.admin-menu li { padding: 6px 12px; font-size: 10px; color: rgba(255,255,255,0.6); cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.admin-menu li.active { background: #0a3d2e; color: white; border-left: 3px solid #0a9960; }
+.admin-main { flex: 1; background: #f5f5f0; padding: 16px; overflow: auto; }
+.admin-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.admin-topbar h2 { font-size: 15px; font-weight: 700; color: #0a3d2e; }
+.btn-primary { background: #0a9960; color: white; border: none; border-radius: 5px; padding: 6px 13px; font-size: 11px; font-weight: 600; cursor: pointer; }
+.btn-secondary { background: white; border: 1px solid #ddd; border-radius: 5px; padding: 6px 13px; font-size: 11px; cursor: pointer; }
+.form-card { background: white; border-radius: 7px; padding: 14px; margin-bottom: 10px; border: 1px solid #e8e8e8; }
+.form-card h3 { font-size: 10px; font-weight: 700; color: #0a3d2e; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #f0f0f0; padding-bottom: 5px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.form-grid.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+.form-group { display: flex; flex-direction: column; gap: 2px; }
+.form-group.span2 { grid-column: span 2; }
+.form-group.span3 { grid-column: span 3; }
+.form-group label { font-size: 9px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+.form-group input, .form-group select, .form-group textarea { border: 1px solid #ddd; border-radius: 4px; padding: 5px 8px; font-size: 11px; outline: none; background: white; }
+.form-group textarea { min-height: 60px; resize: vertical; font-family: Arial, sans-serif; }
+.upload-zone { border: 2px dashed #ccc; border-radius: 6px; padding: 18px; text-align: center; color: #aaa; font-size: 10px; cursor: pointer; }
+.photo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 7px; }
+.photo-thumb { aspect-ratio: 1; background: #e8e8e8; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 8px; color: #aaa; border: 1px solid #ddd; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+ul.spec-list { padding-left: 16px; margin: 7px 0; }
+ul.spec-list li { margin-bottom: 5px; line-height: 1.6; font-size: 12px; }
+.tag { display: inline-block; background: #e8fdf0; color: #0a6640; border: 1px solid #a8e8c8; border-radius: 3px; padding: 2px 6px; font-size: 10px; margin: 2px; }
+.tag.blue { background: #e8f0fd; color: #0a2080; border-color: #a8c0f0; }
+.tag.orange { background: #fff3e0; color: #7a3800; border-color: #ffcc80; }
+.highlight-box { background: #0a3d2e; color: white; border-radius: 7px; padding: 16px 20px; margin: 12px 0; }
+.highlight-box h4 { color: #7ecba8; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.highlight-box p { color: rgba(255,255,255,0.85); line-height: 1.7; font-size: 12px; }
+.rule-box { background: white; border: 1px solid #e8e8e8; border-radius: 6px; padding: 13px 16px; margin: 9px 0; }
+.rule-box .rule-num { display: inline-block; background: #0a3d2e; color: white; border-radius: 50%; width: 20px; height: 20px; text-align: center; line-height: 20px; font-size: 10px; font-weight: 700; margin-right: 7px; }
+.rule-box .rule-title { font-size: 12px; font-weight: 700; color: #0a3d2e; }
+.rule-box .rule-body { font-size: 11px; color: #555; margin-top: 5px; line-height: 1.6; }
+.rule-box .rule-text { background: #f5f5f0; border-left: 3px solid #0a9960; padding: 7px 11px; margin-top: 7px; font-size: 11px; color: #333; font-style: italic; border-radius: 0 4px 4px 0; }
+.ascii-box { background: #1a1a2e; color: #7ecba8; font-family: 'Courier New', monospace; font-size: 10px; padding: 12px 16px; border-radius: 6px; margin: 10px 0; white-space: pre; overflow-x: auto; line-height: 1.5; }
+.phase-box { border: 1px solid #e8e8e8; border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
+.phase-box .phase-header { padding: 9px 14px; font-weight: 700; font-size: 12px; color: white; }
+.phase-box .phase-body { padding: 11px 14px; }
+.phase-box ul { list-style: none; padding: 0; }
+.phase-box ul li { font-size: 11px; padding: 2px 0; color: #444; }
+.phase-box ul li::before { content: '✓ '; color: #0a9960; font-weight: 700; }
+.roles-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 11px 0; }
+.role-card { background: white; border: 1px solid #e8e8e8; border-radius: 6px; padding: 11px; }
+.role-card .role-name { font-size: 11px; font-weight: 700; color: #0a3d2e; margin-bottom: 5px; }
+.role-card ul { list-style: none; padding: 0; }
+.role-card ul li { font-size: 10px; color: #555; padding: 2px 0; }
+.role-card ul li::before { content: '• '; color: #0a9960; }
+footer { text-align: center; padding: 20px; color: #888; font-size: 11px; background: white; margin: 18px 18px 0; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>🌴 LastMinuteTours – Plataforma Web de Tours, Traslados y Red de Aliados</h1>
+  <div class="subtitle">Especificación Técnica y Funcional – Versión 3.0 · Documento Final Integrado · Junio 2026</div>
+  <div class="meta">
+    <div class="meta-item"><label>Operador</label><span>Operadora Mexitour / Last Minute Cancun</span></div>
+    <div class="meta-item"><label>Región</label><span>Cancún · Playa del Carmen · Tulum · Riviera Maya</span></div>
+    <div class="meta-item"><label>Versión</label><span>2.0 – Documento Final Integrado</span></div>
+    <div class="meta-item"><label>Fecha</label><span>Junio 2026</span></div>
+  </div>
+  <div class="vision">
+    💡 <strong>Visión del proyecto:</strong> "Que cualquier persona con un teléfono y contacto con turistas pueda vender un tour, rastrear su comisión y cobrarla el viernes."
+  </div>
+</div>
+
+<div class="toc">
+  <h2>Índice del documento</h2>
+  <div class="toc-grid">
+    <div>
+      <li><span class="num">01</span><a href="#s1">Resumen ejecutivo y principios del proyecto</a></li>
+      <li><span class="num">02</span><a href="#s2">Sitio web mobile-first – wireframes y páginas</a></li>
+      <li><span class="num">03</span><a href="#s3">Página individual de tour – contenido y wireframe completo</a></li>
+      <li><span class="num">04</span><a href="#s4">Módulo de código de descuento y aliado</a></li>
+      <li><span class="num">05</span><a href="#s5">Flujo de compra del cliente + login con Google/Facebook</a></li>
+      <li><span class="num">06</span><a href="#s6">Panel admin – Alta de tours (bloques A–N)</a></li>
+      <li><span class="num">07</span><a href="#s7">Sistema de Aliados Turísticos – estructura y comisiones</a></li>
+      <li><span class="num">08</span><a href="#s8">Panel admin – Gestión de aliados</a></li>
+      <li><span class="num">09</span><a href="#s9">Panel del Aliado – Dashboard, pagos y referidos</a></li>
+      <li><span class="num">10</span><a href="#s10">Comisiones – estados, reglas y ciclo semanal</a></li>
+    </div>
+    <div>
+      <li><span class="num">11</span><a href="#s11">Reglas del sistema de red multinivel (10 reglas)</a></li>
+      <li><span class="num">12</span><a href="#s12">Módulo de traslados – cotizador con monitoreo de vuelo</a></li>
+      <li><span class="num">13</span><a href="#s13">Roles y permisos de usuario (8 roles)</a></li>
+      <li><span class="num">14</span><a href="#s14">Reportes y automatizaciones</a></li>
+      <li><span class="num">15</span><a href="#s15">Arquitectura técnica e integraciones</a></li>
+      <li><span class="num">16</span><a href="#s16">Fases de desarrollo (4 fases con tiempos)</a></li>
+      <li><span class="num">17</span><a href="#s17">Criterios de aceptación (12 criterios medibles)</a></li>
+      <li><span class="num">18</span><a href="#s18">Módulo Last Minute – flujo WhatsApp completo</a></li>
+      <li><span class="num">19</span><a href="#s19">Posicionamiento en IA – estrategia AEO completa</a></li>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="s1">
+  <div class="section-number">Sección 01</div>
+  <h2>Resumen Ejecutivo y Principios del Proyecto</h2>
+  <p>Se desarrollará una plataforma digital de venta de tours y traslados para el corredor Cancún–Riviera Maya con tres pilares estratégicos. La prioridad es el desempeño en móvil: velocidad, usabilidad con el pulgar y compra en el mínimo de pasos posible.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0;">
+    <div class="callout" style="margin:0;"><strong>🌐 Sitio web de ventas</strong>Mobile-first. Venta directa de tours y traslados. Login con Google o Facebook. Código de descuento siempre visible. Proceso de compra en pocos pasos con confirmación inmediata por Email y WhatsApp.</div>
+    <div class="callout amber" style="margin:0;"><strong>⚙️ Panel de administración</strong>Alta de tours en bloques A–N (14 bloques). Incluye accesibilidad, variantes, voucher, keywords y suplemento individual. Cualquier persona del equipo da de alta un tour completo en menos de 5 minutos.</div>
+    <div class="callout blue" style="margin:0;"><strong>🤝 Red de Aliados Turísticos</strong>Dos niveles: Aliado Turístico (N1) y Aliado Referido (N2). Comisión 10% directa + 2% residual (requiere 1 venta propia cada 90 días). Panel propio. Depósito semanal cada viernes.</div>
+    <div class="callout" style="margin:0;"><strong>🚐 Traslados con cotizador</strong>Cotizador inteligente con selección de terminal (T2/T3/T4), monitoreo de vuelo en tiempo real, notificación WhatsApp con foto del conductor, y letrero con nombre al salir de aduana.</div>
+    <div class="callout amber" style="margin:0;"><strong>🔥 Módulo Last Minute</strong>Tours de espacios sobrantes vendidos entre 6–8 PM a precio reducido. Botón flotante en toda la app. Flujo completo por WhatsApp: el cliente elige tours de interés y recibe aviso automático si hay lugar.</div>
+    <div class="callout blue" style="margin:0;"><strong>🤖 Posicionamiento en IA (AEO)</strong>Estrategia de 5 pilares para que ChatGPT, Gemini, Claude y Perplexity recomienden la plataforma cuando turistas pregunten sobre tours en Cancún y Riviera Maya. Plan de 2 años con métricas mensuales.</div>
+  </div>
+  <h3>Principios de diseño</h3>
+  <table>
+    <tr><th>Principio</th><th>Instrucción para el desarrollador</th></tr>
+    <tr><td><strong>Mobile-First</strong></td><td>El diseño se construye primero en 375px y luego se adapta a PC. Menú inferior fijo tipo app, botones grandes para el pulgar, imágenes en WebP con lazy loading. Score Lighthouse mínimo 85/100.</td></tr>
+    <tr><td><strong>Velocidad en campo</strong></td><td>Las imágenes deben cargar en menos de 2 segundos en conexión 4G. El sistema fue diseñado para un turista caminando con señal inestable.</td></tr>
+    <tr><td><strong>Sin dependencia técnica</strong></td><td>El equipo admin puede agregar tours, cambiar precios, crear descuentos y gestionar aliados sin tocar una línea de código. El panel es autoexplicativo.</td></tr>
+    <tr><td><strong>Trazabilidad total</strong></td><td>Cada venta registra: cliente → tour → monto → código → aliado → comisión → estado de pago → comprobante. Historial inmutable.</td></tr>
+    <tr><td><strong>Escalabilidad</strong></td><td>Arquitectura preparada para agregar más tours, traslados, campañas, aliados y reportes sin rehacer el sistema desde cero.</td></tr>
+    <tr><td><strong>Touch-friendly</strong></td><td>Todos los botones y áreas clicables deben tener mínimo 44×44 píxeles de área táctil. Sin elementos pequeños que obliguen a pellizcar o hacer zoom en móvil.</td></tr>
+    <tr><td><strong>Tipografía legible</strong></td><td>Tamaño base mínimo 16px en móvil. Jerarquía clara: títulos grandes, texto secundario más pequeño. Sin fuentes difíciles de leer en pantallas pequeñas.</td></tr>
+    <tr><td><strong>Estados claros</strong></td><td>Loading spinners visibles, mensajes de éxito y error muy claros, empty states amigables. El usuario siempre sabe qué está pasando.</td></tr>
+  </table>
+  <h3>Paleta de colores sugerida</h3>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;">
+    <div style="border-radius:7px;overflow:hidden;border:1px solid #e8e8e8;min-width:120px;">
+      <div style="height:44px;background:#00B4D8;"></div>
+      <div style="padding:7px 9px;background:white;"><div style="font-size:11px;font-weight:700;">Primario</div><div style="font-size:9px;color:#666;">Turquesa vibrante</div><div style="font-size:9px;color:#888;font-family:monospace;">#00B4D8</div></div>
+    </div>
+    <div style="border-radius:7px;overflow:hidden;border:1px solid #e8e8e8;min-width:120px;">
+      <div style="height:44px;background:#0077B6;"></div>
+      <div style="padding:7px 9px;background:white;"><div style="font-size:11px;font-weight:700;">Primario oscuro</div><div style="font-size:9px;color:#666;">Azul profundo</div><div style="font-size:9px;color:#888;font-family:monospace;">#0077B6</div></div>
+    </div>
+    <div style="border-radius:7px;overflow:hidden;border:1px solid #e8e8e8;min-width:120px;">
+      <div style="height:44px;background:#FF6B6B;"></div>
+      <div style="padding:7px 9px;background:white;"><div style="font-size:11px;font-weight:700;">Acento / CTA</div><div style="font-size:9px;color:#666;">Coral</div><div style="font-size:9px;color:#888;font-family:monospace;">#FF6B6B</div></div>
+    </div>
+    <div style="border-radius:7px;overflow:hidden;border:1px solid #e8e8e8;min-width:120px;">
+      <div style="height:44px;background:#1a1a2e;"></div>
+      <div style="padding:7px 9px;background:white;"><div style="font-size:11px;font-weight:700;">Texto</div><div style="font-size:9px;color:#666;">Gris oscuro</div><div style="font-size:9px;color:#888;font-family:monospace;">#1a1a2e</div></div>
+    </div>
+    <div style="border-radius:7px;overflow:hidden;border:1px solid #e8e8e8;min-width:120px;">
+      <div style="height:44px;background:#f5f5f0;border-bottom:1px solid #e8e8e8;"></div>
+      <div style="padding:7px 9px;background:white;"><div style="font-size:11px;font-weight:700;">Fondo</div><div style="font-size:9px;color:#666;">Blanco cálido</div><div style="font-size:9px;color:#888;font-family:monospace;">#f5f5f0</div></div>
+    </div>
+  </div>
+  <p style="font-size:11px;color:#888;margin-top:4px;">Estética: tropical, moderna y confiable. El turista extranjero debe sentir que es una plataforma profesional y segura para pagar con tarjeta.</p>
+</div>
+
+<div class="section" id="s2">
+  <div class="section-number">Sección 02</div>
+  <h2>Sitio Web Mobile-First para Clientes</h2>
+  <h3>2.1 Wireframe visual – Pantalla de inicio (móvil 375px)</h3>
+  <div class="wireframe-container">
+    <div class="wireframe-label">📱 Home – iPhone 375px</div>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <div>
+        <div class="mobile-frame">
+          <div class="mobile-notch"><div></div></div>
+          <div>
+            <div class="ui-navbar"><span class="logo">🌴 LastMinuteTours</span><span style="font-size:16px;">☰</span></div>
+            <div class="ui-hero">
+              <div class="tagline">Cancún · Playa del Carmen · Tulum</div>
+              <h2>Tours y Experiencias Increíbles</h2>
+              <p>Reserva hoy, confirma en segundos.</p>
+              <div class="ui-search"><span>🔍</span><div>¿Qué quieres hacer?</div><button>Buscar</button></div>
+            </div>
+            <div class="ui-discount-bar">
+              <span style="font-size:12px;">🏷️</span>
+              <div class="text"><strong>¿Tienes código de descuento?</strong><span>Escríbelo y ahorra ahora</span></div>
+              <input placeholder="CÓDIGO">
+              <button>OK</button>
+            </div>
+            <div style="padding:9px 11px 6px;">
+              <h4 style="font-size:10px;font-weight:700;margin-bottom:6px;">Categorías</h4>
+              <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;white-space:nowrap;">
+                <span class="cat-pill" style="flex-shrink:0;">🏛 Chichén Itzá</span>
+                <span class="cat-pill" style="flex-shrink:0;">🌊 Cenotes</span>
+                <span class="cat-pill" style="flex-shrink:0;">🐠 Snorkel</span>
+                <span class="cat-pill" style="flex-shrink:0;">🏍 ATV</span>
+                <span class="cat-pill" style="flex-shrink:0;">🚐 Traslados</span>
+                <span class="cat-pill" style="flex-shrink:0;">🐢 Tortugas</span>
+                <span class="cat-pill" style="flex-shrink:0;">🏝 Isla Mujeres</span>
+                <span class="cat-pill" style="flex-shrink:0;">🤿 Cozumel</span>
+              </div>
+            </div>
+            <div class="ui-section-title"><h3>Tours más vendidos</h3><p>Confirmación inmediata · Precios garantizados</p></div>
+            <!-- Tour 1: Chichen Itza con foto real -->
+            <div class="tour-card">
+              <div class="card-img" style="background:linear-gradient(135deg,#8B6914,#C4972A,#6B4F12);height:80px;position:relative;display:flex;align-items:center;justify-content:center;">
+                <span style="font-size:9px;color:rgba(255,255,255,0.7);">📸 Foto Chichén Itzá</span>
+                <span class="badge-card">-15%</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title">Chichén Itzá + Cenote + Valladolid</div>
+                <div class="card-meta">⏱ 10 hrs · 🚌 Transporte incl. · ⭐ 4.9 (412)</div>
+                <div class="card-footer"><div class="price">$65 USD <span>$76</span></div><button class="btn-book">Reservar</button></div>
+              </div>
+            </div>
+            <!-- Tour 2 -->
+            <div class="tour-card">
+              <div class="card-img"><span class="img-label">[Foto Tulum]</span><span class="badge-card">-10%</span></div>
+              <div class="card-body">
+                <div class="card-title">Tulum + Cenote + Playa Paraíso</div>
+                <div class="card-meta">⏱ 9 hrs · 🚌 Transporte incl. · ⭐ 4.8 (287)</div>
+                <div class="card-footer"><div class="price">$55 USD <span>$61</span></div><button class="btn-book">Reservar</button></div>
+              </div>
+            </div>
+            <!-- Tour 3 -->
+            <div class="tour-card">
+              <div class="card-img"><span class="img-label">[Foto Isla Mujeres]</span></div>
+              <div class="card-body">
+                <div class="card-title">Isla Mujeres en Catamarán</div>
+                <div class="card-meta">⏱ 8 hrs · ⛵ Todo incluido · ⭐ 4.9 (531)</div>
+                <div class="card-footer"><div class="price">$85 USD</div><button class="btn-book">Reservar</button></div>
+              </div>
+            </div>
+            <!-- ESPACIO para que los botones flotantes no tapen los tours -->
+            <div style="height:44px;background:white;"></div>
+            <!-- BOTONES FLOTANTES -->
+            <div style="position:relative;background:white;height:48px;border-top:1px solid #e8e8e8;">
+              <div style="display:flex;height:48px;">
+                <div class="nav-item active" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:7px;color:#0a9960;"><span style="font-size:14px;">🏠</span>Inicio</div>
+                <div class="nav-item" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:7px;color:#aaa;"><span style="font-size:14px;">🗺️</span>Tours</div>
+                <div class="nav-item" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:7px;color:#aaa;"><span style="font-size:14px;">🚐</span>Traslados</div>
+                <div class="nav-item" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:7px;color:#aaa;"><span style="font-size:14px;">🤝</span>Aliados</div>
+                <div class="nav-item" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:7px;color:#aaa;"><span style="font-size:14px;">👤</span>Cuenta</div>
+              </div>
+              <!-- Botón WhatsApp flotante (derecha) -->
+              <div style="position:absolute;bottom:52px;right:9px;width:32px;height:32px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.533 5.851L0 24l6.335-1.509A11.96 11.96 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.842 0-3.563-.498-5.042-1.366l-.361-.214-3.762.896.952-3.671-.235-.376A9.808 9.808 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182c5.422 0 9.818 4.396 9.818 9.818 0 5.422-4.396 9.818-9.818 9.818z"/></svg>
+              </div>
+              <!-- Botón Last Minute flotante (izquierda) -->
+              <div style="position:absolute;bottom:52px;left:9px;background:#e53935;border-radius:12px;padding:4px 8px;display:flex;align-items:center;gap:3px;">
+                <span style="font-size:11px;">🔥</span>
+                <span style="font-size:8px;font-weight:700;color:white;">Last Minute</span>
+                <span style="background:white;color:#c62828;border-radius:7px;font-size:7px;font-weight:700;padding:1px 3px;">3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <h3>2.2 Páginas del sitio</h3>
+  <table>
+    <tr><th>Página</th><th>Descripción</th><th>Fase</th></tr>
+    <tr><td><strong>Home</strong></td><td>Banner, buscador, código de descuento visible, categorías, tours destacados, invitación aliados, testimonios, WhatsApp flotante</td><td><span class="badge p1">Fase 1</span></td></tr>
+    <tr><td><strong>Listado de tours</strong></td><td>Grid de tarjetas, filtros por categoría / precio / duración / zona. En PC: filtros laterales y carrusel.</td><td><span class="badge p1">Fase 1</span></td></tr>
+    <tr><td><strong>Detalle del tour</strong></td><td>Galería, video, precios, fechas, personas, código de descuento, qué incluye, itinerario, reseñas, botón sticky de reserva. Ver Sección 3.</td><td><span class="badge p1">Fase 1</span></td></tr>
+    <tr><td><strong>Checkout / Pago</strong></td><td>Datos del cliente, código de descuento visible, método de pago, total final, confirmación inmediata</td><td><span class="badge p1">Fase 1</span></td></tr>
+    <tr><td><strong>Traslados</strong></td><td>Cotizador completo con origen, destino, fecha, hora, pasajeros y tipo de vehículo. Ver Sección 12.</td><td><span class="badge p1">Fase 1</span></td></tr>
+    <tr><td><strong>Aliados Turísticos</strong></td><td>Landing de reclutamiento, beneficios, cómo funciona, formulario de registro, login al panel del aliado</td><td><span class="badge p1">Fase 1</span></td></tr>
+    <tr><td><strong>Promociones</strong></td><td>Página con ofertas activas y códigos de campaña vigentes</td><td><span class="badge p2">Fase 2</span></td></tr>
+    <tr><td><strong>Mi cuenta (cliente)</strong></td><td>Historial de reservas, estado, descargar vouchers</td><td><span class="badge p2">Fase 2</span></td></tr>
+    <tr><td><strong>Blog / Destinos</strong></td><td>Artículos SEO para posicionamiento orgánico en Google</td><td><span class="badge p3">Fase 3</span></td></tr>
+  </table>
+  <h3>2.3 Elementos obligatorios del diseño móvil</h3>
+  <ul class="spec-list">
+    <li><strong>Botón flotante de WhatsApp</strong> en todas las páginas, esquina inferior derecha, con mensaje prellenado sobre el tour o servicio que el usuario está viendo.</li>
+    <li><strong>Menú de navegación inferior fijo (tab bar)</strong> con 5 secciones: Inicio, Tours, Traslados, Aliados, Mi Cuenta.</li>
+    <li><strong>Barra de código de descuento visible</strong> en Home, en página de tour y en checkout. Nunca oculta detrás de un menú.</li>
+    <li><strong>Botón "Reservar ahora" sticky</strong> en la página de tour, siempre visible al hacer scroll hacia abajo en móvil.</li>
+    <li><strong>Compartir por WhatsApp</strong> en cada tour con mensaje y link prellenados.</li>
+    <li><strong>Imágenes en WebP</strong> con lazy loading. Máximo 200KB por imagen visible en móvil.</li>
+    <li><strong>Idiomas Español e Inglés</strong> con selector visible. El contenido se ingresa en ambos idiomas desde el panel admin.</li>
+    <li><strong>Pago simplificado</strong> compatible con Apple Pay y Google Pay para reducir fricción.</li>
+    <li><strong>Confirmación inmediata</strong>: Email + WhatsApp automático con voucher PDF tras la compra.</li>
+  </ul>
+</div>
+
+<div class="section" id="s3">
+  <div class="section-number">Sección 03</div>
+  <h2>Página Individual de Cada Tour</h2>
+
+
+  <h3>Wireframe visual – Página de tour (móvil)</h3>
+  <p style="font-size:12px;color:#555;margin-bottom:12px;">Basado en análisis de GetYourGuide, Viator, Civitatis y Despegar. Este wireframe representa el orden y contenido ideal de la página individual de cada tour.</p>
+  <div class="wireframe-container">
+    <div class="wireframe-label">📱 Página individual de tour – Versión mejorada con best practices de OTAs globales</div>
+    <div style="max-width:300px;margin:0 auto;background:white;border:2px solid #333;border-radius:22px;overflow:hidden;font-size:11px;">
+      <div style="height:14px;background:#222;display:flex;align-items:center;justify-content:center;"><div style="width:38px;height:5px;background:#444;border-radius:3px;"></div></div>
+      <div style="background:#0a3d2e;color:white;padding:7px 11px;display:flex;justify-content:space-between;font-size:10px;"><span>← Atrás</span><span style="font-weight:600;">Tour</span><span>♡</span></div>
+      <!-- Galería -->
+      <div style="height:100px;background:linear-gradient(135deg,#8B6914,#C4972A);position:relative;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:8px;color:rgba(255,255,255,0.5);">📸 Carrusel de fotos · desliza →</span>
+        <div style="position:absolute;bottom:5px;right:7px;background:rgba(0,0,0,0.5);color:white;font-size:7px;padding:2px 5px;border-radius:5px;">1 / 12 📷</div>
+      </div>
+      <!-- Título -->
+      <div style="padding:9px 11px;border-bottom:5px solid #f2f2f2;">
+        <div style="font-size:12px;font-weight:700;margin-bottom:3px;">Chichén Itzá Premier + Cenote + Valladolid</div>
+        <div style="font-size:8px;color:#888;margin-bottom:5px;">★★★★★ 4.9 · 412 reseñas</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          <span style="background:#e8fdf0;border:1px solid #a8e8c8;color:#0a6640;border-radius:9px;padding:2px 6px;font-size:7px;font-weight:600;">⏱ 10 horas</span>
+          <span style="background:#e8fdf0;border:1px solid #a8e8c8;color:#0a6640;border-radius:9px;padding:2px 6px;font-size:7px;font-weight:600;">🚌 Pickup incluido</span>
+          <span style="background:#e8fdf0;border:1px solid #a8e8c8;color:#0a6640;border-radius:9px;padding:2px 6px;font-size:7px;font-weight:600;">🌐 ES · EN</span>
+        </div>
+      </div>
+      <!-- Precio -->
+      <div style="padding:9px 11px;background:#f0faf5;border-bottom:5px solid #f2f2f2;">
+        <div style="font-size:18px;font-weight:700;color:#0a6640;">$65 USD <span style="font-size:10px;color:#aaa;text-decoration:line-through;font-weight:400;">$76</span></div>
+        <div style="font-size:8px;color:#0a9960;margin-bottom:8px;">✓ Precio garantizado · Confirmación inmediata</div>
+        <div style="border:1px solid #ddd;border-radius:5px;padding:4px 7px;background:white;font-size:8px;color:#555;margin-bottom:5px;">📅 Fecha [Calendario desplegable] ▼</div>
+        <div style="border:1px solid #e8e8e8;border-radius:5px;padding:5px 7px;background:white;margin-bottom:5px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <div style="font-size:8px;color:#333;">👤 Adultos</div>
+            <div style="display:flex;align-items:center;gap:6px;"><span style="border:1px solid #ddd;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:10px;">−</span><span style="font-size:10px;font-weight:700;">2</span><span style="border:1px solid #ddd;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:10px;background:#0a9960;color:white;">+</span></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:8px;color:#333;">👶 Niños (4–11)</div>
+            <div style="display:flex;align-items:center;gap:6px;"><span style="border:1px solid #ddd;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:10px;">−</span><span style="font-size:10px;font-weight:700;">0</span><span style="border:1px solid #ddd;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:10px;background:#0a9960;color:white;">+</span></div>
+          </div>
+        </div>
+        <div style="border:1px solid #ffd54f;background:#fffde7;border-radius:5px;padding:4px 7px;display:flex;gap:5px;margin-bottom:6px;font-size:8px;color:#aaa;">🏷️ Código de descuento o de aliado <span style="margin-left:auto;background:#ff9800;color:white;border-radius:3px;padding:1px 6px;font-size:7px;font-weight:700;">OK</span></div>
+        <div style="background:#0a3d2e;border-radius:7px;padding:8px;text-align:center;color:white;">
+          <div style="font-size:7px;color:#7ecba8;">Total</div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:4px;">$130 USD</div>
+          <div style="background:#0a9960;border-radius:12px;padding:5px;font-size:9px;font-weight:700;">🔒 Reservar ahora</div>
+        </div>
+      </div>
+      <!-- Highlights -->
+      <div style="padding:9px 11px;border-bottom:5px solid #f2f2f2;">
+        <div style="font-size:9px;font-weight:700;color:#0a3d2e;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;">✨ Lo mejor de este tour</div>
+        <div style="font-size:8px;color:#333;line-height:1.9;">🏛 Chichén Itzá, una de las 7 Maravillas del Mundo<br>🏊 Nado en cenote natural de aguas cristalinas<br>🍽 Almuerzo buffet con cocina mexicana incluido<br>🎙 Guía bilingüe certificado en cultura maya<br>🏘 Paseo por el centro colonial de Valladolid</div>
+      </div>
+      <!-- Mapa de ruta -->
+      <div style="padding:9px 11px;border-bottom:5px solid #f2f2f2;">
+        <div style="font-size:9px;font-weight:700;color:#0a3d2e;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;">🗺 Ruta del día</div>
+        <div style="background:#e8f5e0;border-radius:6px;padding:7px 9px;font-size:8px;">
+          <div style="color:#0a3d2e;font-weight:700;">📍 Tu hotel</div>
+          <div style="color:#888;padding-left:12px;">🚌 ~2.5 hrs</div>
+          <div style="color:#0a3d2e;font-weight:700;">🏛 Chichén Itzá (3 hrs)</div>
+          <div style="color:#888;padding-left:12px;">🚌 30 min</div>
+          <div style="color:#0a3d2e;font-weight:700;">🍽 Almuerzo buffet (1 hr)</div>
+          <div style="color:#888;padding-left:12px;">🚌 15 min</div>
+          <div style="color:#0a3d2e;font-weight:700;">💧 Cenote (1.5 hrs)</div>
+          <div style="color:#888;padding-left:12px;">🚌 20 min</div>
+          <div style="color:#0a3d2e;font-weight:700;">🏘 Valladolid (45 min)</div>
+          <div style="color:#888;padding-left:12px;">🚌 ~2 hrs regreso</div>
+          <div style="color:#0a3d2e;font-weight:700;">🏨 Tu hotel</div>
+        </div>
+      </div>
+      <!-- Itinerario -->
+      <div style="padding:9px 11px;border-bottom:5px solid #f2f2f2;">
+        <div style="font-size:9px;font-weight:700;color:#0a3d2e;margin-bottom:7px;text-transform:uppercase;letter-spacing:.04em;">⏰ Itinerario hora por hora</div>
+        <div style="display:flex;gap:7px;margin-bottom:6px;"><div style="width:16px;height:16px;border-radius:50%;background:#0a9960;color:white;font-size:7px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div><div><div style="font-size:8px;font-weight:700;">07:00 – Recogida en tu hotel</div><div style="font-size:7px;color:#888;">Camión climatizado con baño a bordo</div></div></div>
+        <div style="display:flex;gap:7px;margin-bottom:6px;"><div style="width:16px;height:16px;border-radius:50%;background:#0a9960;color:white;font-size:7px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div><div><div style="font-size:8px;font-weight:700;">10:30 – Chichén Itzá (3 hrs)</div><div style="font-size:7px;color:#888;">Pirámide de Kukulcán, Juego de Pelota, El Caracol</div></div></div>
+        <div style="display:flex;gap:7px;margin-bottom:6px;"><div style="width:16px;height:16px;border-radius:50%;background:#0a9960;color:white;font-size:7px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div><div><div style="font-size:8px;font-weight:700;">13:30 – Almuerzo buffet (1 hr)</div><div style="font-size:7px;color:#888;">Cocina yucateca, bebidas incluidas</div></div></div>
+        <div style="display:flex;gap:7px;margin-bottom:6px;"><div style="width:16px;height:16px;border-radius:50%;background:#0a9960;color:white;font-size:7px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div><div><div style="font-size:8px;font-weight:700;">15:00 – Cenote (1.5 hrs)</div><div style="font-size:7px;color:#888;">Nado libre, agua a 26°C, salvavidas disponibles</div></div></div>
+        <div style="display:flex;gap:7px;margin-bottom:6px;"><div style="width:16px;height:16px;border-radius:50%;background:#0a9960;color:white;font-size:7px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">5</div><div><div style="font-size:8px;font-weight:700;">16:45 – Valladolid (45 min)</div><div style="font-size:7px;color:#888;">Centro colonial, Iglesia San Servacio</div></div></div>
+        <div style="display:flex;gap:7px;"><div style="width:16px;height:16px;border-radius:50%;background:#0a3d2e;color:white;font-size:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">🏠</div><div><div style="font-size:8px;font-weight:700;">19:30 – Regreso a tu hotel</div></div></div>
+      </div>
+      <!-- Incluye / No incluye -->
+      <div style="padding:9px 11px;border-bottom:5px solid #f2f2f2;">
+        <div style="font-size:9px;font-weight:700;color:#0a3d2e;margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em;">✅ Incluye</div>
+        <div style="font-size:8px;color:#333;line-height:2;">✓ Transporte desde tu hotel (Cancún, PDC, Riviera Maya)<br>✓ Guía bilingüe certificado<br>✓ Entrada a Chichén Itzá · ✓ Acceso al cenote<br>✓ Almuerzo buffet · ✓ Seguro de viajero</div>
+        <div style="font-size:9px;font-weight:700;color:#888;margin:7px 0 5px;text-transform:uppercase;letter-spacing:.04em;">❌ No incluye</div>
+        <div style="font-size:8px;color:#888;line-height:2;">× Bebidas alcohólicas · × Propinas<br>× Casillero cenote (~$50 MXN) · × Fotos profesionales</div>
+      </div>
+      <!-- Qué llevar -->
+      <div style="padding:9px 11px;border-bottom:5px solid #f2f2f2;">
+        <div style="font-size:9px;font-weight:700;color:#0a3d2e;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;">💡 Qué llevar</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;font-size:8px;color:#444;margin-bottom:6px;">
+          <div>👟 Zapatos cerrados</div><div>🧴 Bloqueador biodegradable</div>
+          <div>👙 Traje de baño</div><div>💧 Agua extra</div>
+          <div>💵 Efectivo (propinas)</div><div>🎒 Mochila pequeña</div>
+        </div>
+        <div style="background:#fffde7;border:1px solid #ffd54f;border-radius:5px;padding:5px 7px;font-size:7px;color:#6b4c00;">⚠️ No se permiten mochilas grandes en la zona arqueológica. Bloqueador convencional no permitido en el cenote.</div>
+      </div>
+      <!-- Cancelación -->
+      <div style="padding:9px 11px;border-bottom:5px solid #f2f2f2;">
+        <div style="font-size:9px;font-weight:700;color:#0a3d2e;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;">📋 Cancelación</div>
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:8px;">
+          <div style="display:flex;gap:5px;align-items:center;"><span style="background:#e8fdf0;color:#0a6640;border-radius:3px;padding:1px 5px;font-size:7px;font-weight:700;white-space:nowrap;">GRATIS</span><span>Hasta 24 hrs antes → reembolso completo</span></div>
+          <div style="display:flex;gap:5px;align-items:center;"><span style="background:#fff3e0;color:#7a3800;border-radius:3px;padding:1px 5px;font-size:7px;font-weight:700;white-space:nowrap;">50%</span><span>Entre 12 y 24 hrs antes</span></div>
+          <div style="display:flex;gap:5px;align-items:center;"><span style="background:#fde8e8;color:#b00020;border-radius:3px;padding:1px 5px;font-size:7px;font-weight:700;white-space:nowrap;">SIN REMB.</span><span>Menos de 12 hrs o no-show</span></div>
+        </div>
+      </div>
+      <!-- FAQ -->
+      <div style="padding:9px 11px;border-bottom:5px solid #f2f2f2;">
+        <div style="font-size:9px;font-weight:700;color:#0a3d2e;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;">❓ Preguntas frecuentes</div>
+        <div style="font-size:8px;font-weight:700;color:#0a3d2e;margin-bottom:2px;">¿El tour sale con pocos pasajeros?</div>
+        <div style="font-size:7px;color:#555;margin-bottom:5px;">Sí, desde 2 personas. Confirmación 24 hrs antes.</div>
+        <div style="font-size:8px;font-weight:700;color:#0a3d2e;margin-bottom:2px;">¿Pueden ir niños?</div>
+        <div style="font-size:7px;color:#555;margin-bottom:5px;">Sí. Precio especial de 4 a 11 años. Menores de 4 sin cargo.</div>
+        <div style="font-size:8px;font-weight:700;color:#0a3d2e;margin-bottom:2px;">¿Hay salvavidas en el cenote?</div>
+        <div style="font-size:7px;color:#555;">Sí, hay salvavidas durante todo el tour en el cenote.</div>
+      </div>
+      <!-- Reseñas -->
+      <div style="padding:9px 11px;border-bottom:5px solid #f2f2f2;">
+        <div style="font-size:9px;font-weight:700;color:#0a3d2e;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;">⭐ Reseñas verificadas</div>
+        <div style="display:flex;gap:8px;margin-bottom:7px;align-items:center;">
+          <div style="text-align:center;"><div style="font-size:22px;font-weight:700;color:#0a3d2e;">4.9</div><div style="font-size:9px;color:#f59e0b;">★★★★★</div><div style="font-size:7px;color:#888;">412 reseñas</div></div>
+          <div style="flex:1;">
+            <div style="display:flex;gap:3px;align-items:center;font-size:7px;margin-bottom:2px;">5★<div style="flex:1;background:#e0e0e0;border-radius:2px;height:4px;"><div style="width:88%;background:#0a9960;height:4px;border-radius:2px;"></div></div>88%</div>
+            <div style="display:flex;gap:3px;align-items:center;font-size:7px;margin-bottom:2px;">4★<div style="flex:1;background:#e0e0e0;border-radius:2px;height:4px;"><div style="width:9%;background:#0a9960;height:4px;border-radius:2px;"></div></div>9%</div>
+            <div style="display:flex;gap:3px;align-items:center;font-size:7px;">3★<div style="flex:1;background:#e0e0e0;border-radius:2px;height:4px;"><div style="width:3%;background:#ff9800;height:4px;border-radius:2px;"></div></div>3%</div>
+          </div>
+        </div>
+        <div style="background:#f9f9f9;border-radius:5px;padding:6px 8px;margin-bottom:4px;font-size:7px;"><div style="display:flex;justify-content:space-between;margin-bottom:2px;"><span style="font-weight:700;">Sarah M. 🇺🇸</span><span style="color:#f59e0b;">★★★★★</span></div>"Incredible! Our guide Carlos was amazing. The cenote was breathtaking."</div>
+        <div style="background:#f9f9f9;border-radius:5px;padding:6px 8px;font-size:7px;"><div style="display:flex;justify-content:space-between;margin-bottom:2px;"><span style="font-weight:700;">Carlos G. 🇲🇽</span><span style="color:#f59e0b;">★★★★★</span></div>"Excelente organización, el almuerzo buffet muy completo."</div>
+        <div style="text-align:center;padding:6px 0;font-size:8px;color:#0a6640;font-weight:600;">Ver las 412 reseñas →</div>
+      </div>
+      <!-- Compartir + Tours similares -->
+      <div style="padding:9px 11px;">
+        <div style="border:1px solid #25d366;border-radius:7px;padding:6px;text-align:center;font-size:8px;font-weight:700;color:#1a7a3a;margin-bottom:8px;">📱 Compartir por WhatsApp</div>
+        <div style="font-size:9px;font-weight:700;color:#0a3d2e;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;">🌴 Tours similares</div>
+        <div style="display:flex;gap:6px;overflow-x:auto;">
+          <div style="flex-shrink:0;width:90px;border:1px solid #e8e8e8;border-radius:6px;overflow:hidden;"><div style="height:38px;background:linear-gradient(135deg,#1a5a40,#0a3d2e);"></div><div style="padding:4px 5px;"><div style="font-size:7px;font-weight:600;">Tulum + Cenote</div><div style="font-size:8px;font-weight:700;color:#0a6640;">$55 USD</div></div></div>
+          <div style="flex-shrink:0;width:90px;border:1px solid #e8e8e8;border-radius:6px;overflow:hidden;"><div style="height:38px;background:linear-gradient(135deg,#1a4a7a,#0a2e5a);"></div><div style="padding:4px 5px;"><div style="font-size:7px;font-weight:600;">Isla Mujeres Cat.</div><div style="font-size:8px;font-weight:700;color:#0a6640;">$85 USD</div></div></div>
+          <div style="flex-shrink:0;width:90px;border:1px solid #e8e8e8;border-radius:6px;overflow:hidden;"><div style="height:38px;background:linear-gradient(135deg,#5a1a7a,#3a0a5a);"></div><div style="padding:4px 5px;"><div style="font-size:7px;font-weight:600;">Cobá + ATV</div><div style="font-size:8px;font-weight:700;color:#0a6640;">$70 USD</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="s4">
+  <div class="section-number">Sección 04</div>
+  <h2>Módulo de Código de Descuento</h2>
+  <div class="callout">
+    <strong>Regla de visibilidad – El campo de código NUNCA puede estar oculto</strong>
+    Debe aparecer de forma visible en: (1) Página de inicio, (2) Página de cada tour, (3) Carrito, (4) Checkout. Esta es una decisión estratégica clave: el código es el motor de ventas de la red de aliados y de las campañas de marketing.
+  </div>
+  <h3>4.1 Tipos de códigos</h3>
+  <table>
+    <tr><th>Tipo</th><th>Descripción</th><th>Ejemplo</th></tr>
+    <tr><td><strong>Código de Aliado</strong></td><td>Clave única de cada aliado. Al usarse, la venta y comisión se asignan automáticamente.</td><td>LUISPLAYA · MARCO-CUN</td></tr>
+    <tr><td><strong>Código de campaña</strong></td><td>Creados por el admin para marketing, temporadas o agencias.</td><td>VERANO15 · HOTEL10</td></tr>
+    <tr><td><strong>Código de un solo uso</strong></td><td>Se invalida tras usarse una vez. Para clientes VIP o promociones especiales.</td><td>WELCOME-X9KJ</td></tr>
+    <tr><td><strong>Código externo</strong></td><td>Para OTAs o agencias que rastrean ventas sin ser parte de la red multinivel.</td><td>EXPEDIA05</td></tr>
+  </table>
+  <h3>4.2 Parámetros configurables por código (en el panel admin)</h3>
+  <table>
+    <tr><th>Parámetro</th><th>Opciones disponibles</th></tr>
+    <tr><td>Tipo de descuento</td><td>Porcentaje (%) o monto fijo (USD / MXN)</td></tr>
+    <tr><td>Tours aplicables</td><td>Todos los tours, o selección de tours específicos</td></tr>
+    <tr><td>Fechas de vigencia</td><td>Fecha inicio y fecha fin</td></tr>
+    <tr><td>Límite de usos</td><td>Ilimitado o máximo N usos</td></tr>
+    <tr><td>Acumulable con otras promo</td><td>Sí / No</td></tr>
+    <tr><td>Aliado vinculado</td><td>Si el código pertenece a un aliado, registrar su ID para generar comisión</td></tr>
+    <tr><td>Base de cálculo</td><td>¿El descuento se aplica antes o después de calcular la comisión del aliado?</td></tr>
+  </table>
+  <h3>4.3 Validaciones automáticas al ingresar un código</h3>
+  <ul class="spec-list">
+    <li>¿El código existe en el sistema?</li>
+    <li>¿Está activo?</li>
+    <li>¿Aplica al tour seleccionado?</li>
+    <li>¿Está dentro de las fechas de vigencia?</li>
+    <li>¿Tiene usos disponibles?</li>
+    <li>¿Se puede combinar con otro descuento activo?</li>
+    <li>¿El código pertenece a un aliado? → Asignar comisión automáticamente</li>
+    <li>¿El cliente que compra es el mismo aliado del código? → Bloquear autocompra</li>
+  </ul>
+
+  <div class="callout blue">
+    <strong>Mensaje al cliente cuando aplica el código de un Aliado</strong>
+    El sistema muestra un mensaje humano: <em>"¡Gracias! Estás apoyando a Luis Hernández (Aliado Turístico). Tu compra le genera una comisión."</em> Esto genera confianza en el cliente y reduce el abandono en checkout.
+  </div>
+  <div class="callout amber">
+    <strong>Regla de atribución cuando hay conflicto de códigos</strong>
+    Regla recomendada: <strong>Último código aplicado.</strong> Si el cliente entra por link de un aliado pero escribe el código de otro en el checkout, gana quien tiene el código escrito. Si no escribe ningún código pero entró por link, se asigna al dueño del link (cookie de 30 días). Esta regla es la más clara y auditable para todos.
+  </div>
+</div>
+
+<div class="section" id="s5">
+  <div class="section-number">Sección 05</div>
+  <h2>Flujo de Compra del Cliente</h2>
+  <div class="ascii-box">FLUJO IDEAL DE COMPRA (Mobile-First)
+
+ 1. ENTRADA       → Google / Redes sociales / WhatsApp / QR / Link de Aliado
+ 2. HOME          → Ve tours destacados, categorías, código de descuento visible
+ 3. TOUR          → Selecciona tour, ve galería, precio, descripción completa
+ 4. CONFIGURAR    → Elige fecha + adultos + niños
+ 5. CÓDIGO        → Escribe código de descuento (si tiene). Total se actualiza.
+ 6. DATOS         → Nombre, WhatsApp, Email, Hotel, Zona de pickup, Comentarios
+ 7. PAGO          → Tarjeta / PayPal / Stripe en un solo paso
+ 8. CONFIRMACIÓN  → Pantalla de éxito + Email + WhatsApp con voucher PDF
+─────────────────────────────────────────────────────────────────
+ BACK-OFFICE (simultáneo):
+   → Aliado recibe notificación: "¡Nueva venta con tu código! Comisión: $XX"
+   → Admin ve la reserva en el panel en tiempo real
+   → Operaciones recibe hoja de ruta con detalle de pickup
+   → Finanzas acumula comisión para el corte del próximo viernes</div>
+  <h3>5.1 Datos capturados del cliente en checkout</h3>
+
+  <div class="callout blue" style="margin-bottom:12px;">
+    <strong>Registro / Login rápido – antes de llenar datos</strong>
+    El cliente debe poder identificarse de forma rápida antes del checkout. Se ofrecen tres opciones:<br><br>
+    <strong>Opción A – Continuar con Google</strong> (recomendado – un solo clic, auto-llena nombre y correo)<br>
+    <strong>Opción B – Continuar con Facebook</strong><br>
+    <strong>Opción C – Ingresar datos manualmente</strong> (nombre, WhatsApp, correo)<br><br>
+    Si el cliente ya reservó antes y tiene cuenta, el sistema lo reconoce y pre-llena todos sus datos automáticamente.
+  </div>
+
+  <table>
+    <tr><th>Campo</th><th>Tipo</th><th>Requerido</th><th>Nota</th></tr>
+    <tr><td>Nombre completo</td><td>Texto</td><td><span class="badge req">Sí</span></td><td>Auto-llenado si usa Google o Facebook</td></tr>
+    <tr><td>WhatsApp con lada de país</td><td>Teléfono</td><td><span class="badge req">Sí</span></td><td>Para enviar confirmación y voucher</td></tr>
+    <tr><td>Correo electrónico</td><td>Email</td><td><span class="badge req">Sí</span></td><td>Auto-llenado si usa Google o Facebook</td></tr>
+    <tr><td>Hotel donde se hospeda</td><td>Selector de hoteles + opción "Aún no sé mi hotel"</td><td><span class="badge req">Sí</span></td><td>Si elige "Aún no sé", se le pide antes del tour por WhatsApp</td></tr>
+    <tr><td>Comentarios especiales</td><td>Texto libre</td><td><span class="badge opt">Opcional</span></td><td>Alergias, silla de bebé, necesidades especiales</td></tr>
+    <tr><td>Código de descuento</td><td>Texto</td><td><span class="badge opt">Opcional</span></td><td>Campo visible, no oculto</td></tr>
+  </table>
+
+  <div class="callout amber">
+    <strong>Pickup – Se comunica después de la reserva, no antes</strong>
+    El cliente NO selecciona zona de pickup durante el checkout. Una vez confirmada la reserva, el sistema envía automáticamente por WhatsApp el horario exacto de recogida según el hotel indicado. Si el cliente eligió "Aún no sé mi hotel", se le contacta 24 horas antes del tour para confirmar el punto de pickup.
+  </div>
+</div>
+
+
+<div class="section" id="s6">
+  <div class="section-number">Sección 06</div>
+  <h2>Panel Administrativo – Alta Completa de Tours</h2>
+  <div class="callout">
+    <strong>Objetivo</strong>
+    Cualquier persona del equipo puede dar de alta un tour completo en menos de 5 minutos. Los campos están en 9 bloques temáticos (A–I). Los marcados con * son obligatorios para publicar.
+  </div>
+  <div class="wireframe-container">
+    <div class="wireframe-label">🖥️ Panel Admin – Formulario de Alta de Tour</div>
+    <div class="desktop-frame">
+      <div class="desktop-topbar">
+        <div class="dot" style="background:#ff5f57;"></div>
+        <div class="dot" style="background:#febc2e;"></div>
+        <div class="dot" style="background:#28c840;"></div>
+        <span style="font-size:10px;color:#888;margin-left:8px;">admin.lastminutetours.mx/tours/nuevo</span>
+      </div>
+      <div style="display:flex;min-height:520px;">
+        <div class="admin-sidebar">
+          <div class="logo">🌴 <span>Admin</span></div>
+          <ul class="admin-menu">
+            <li>📊 Dashboard</li>
+            <li class="active">🗺️ Tours</li>
+            <li>🚐 Traslados</li>
+            <li>🤝 Aliados</li>
+            <li>🏷️ Descuentos</li>
+            <li>📋 Reservas</li>
+            <li>💰 Comisiones</li>
+            <li>📈 Reportes</li>
+            <li>⚙️ Config.</li>
+          </ul>
+        </div>
+        <div class="admin-main">
+          <div class="admin-topbar">
+            <h2>+ Nuevo Tour</h2>
+            <div style="display:flex;gap:6px;">
+              <button class="btn-secondary">Guardar borrador</button>
+              <button class="btn-primary">✓ Publicar</button>
+            </div>
+          </div>
+          <div class="form-card">
+            <h3>A. Información general</h3>
+            <div class="form-grid">
+              <div class="form-group span2"><label>Nombre completo del tour *</label><input type="text" placeholder="Ej: Chichén Itzá Premier + Cenote + Valladolid desde Playa del Carmen"></div>
+              <div class="form-group"><label>Nombre corto (para tarjetas)</label><input type="text" placeholder="Ej: Chichén Itzá Premier"></div>
+              <div class="form-group"><label>Categoría *</label><select><option>Tour arqueológico</option><option>Cenotes</option><option>Snorkel</option><option>Aventura / ATV</option><option>Familiar</option><option>Lujo / Premium</option><option>Cultural</option><option>Nocturno</option></select></div>
+              <div class="form-group"><label>Zona *</label><select><option>Cancún</option><option>Playa del Carmen</option><option>Tulum</option><option>Riviera Maya</option><option>Cozumel</option><option>Isla Mujeres</option><option>Valladolid</option></select></div>
+              <div class="form-group"><label>Tipo de tour</label><select><option>Compartido</option><option>Privado</option><option>Premium</option><option>Express</option></select></div>
+              <div class="form-group"><label>Idioma del tour</label><select><option>Español e Inglés</option><option>Solo Español</option><option>Solo Inglés</option></select></div>
+              <div class="form-group"><label>Estatus *</label><select><option>Activo</option><option>Borrador</option><option>Inactivo</option><option>Próximamente</option><option>Agotado</option></select></div>
+              <div class="form-group"><label>Destacado en Home</label><select><option>Sí</option><option>No</option></select></div>
+              <div class="form-group"><label>Recomendado</label><select><option>Sí</option><option>No</option></select></div>
+              <div class="form-group"><label>Orden de aparición</label><input type="number" placeholder="1 = primero"></div>
+            </div>
+          </div>
+          <div class="form-card">
+            <h3>B. Descripción comercial (ES + EN)</h3>
+            <div class="form-grid">
+              <div class="form-group span2"><label>Descripción corta – Español * (máx. 150 caracteres)</label><input type="text" placeholder="Aparece en la tarjeta del tour en el listado móvil"></div>
+              <div class="form-group span2"><label>Descripción corta – Inglés</label><input type="text" placeholder="Short description in English (max 150 chars)"></div>
+              <div class="form-group span2"><label>Descripción larga – Español *</label><textarea placeholder="Descripción completa, puntos fuertes, por qué vale la pena..."></textarea></div>
+              <div class="form-group span2"><label>Descripción larga – Inglés</label><textarea placeholder="Full tour description..."></textarea></div>
+              <div class="form-group span2"><label>Qué incluye (una línea por elemento)</label><textarea placeholder="Transporte desde hotel&#10;Guía bilingüe&#10;Entrada a la zona arqueológica&#10;Acceso al cenote&#10;Seguro de viajero"></textarea></div>
+              <div class="form-group span2"><label>Qué NO incluye</label><textarea placeholder="Alimentos y bebidas&#10;Propinas&#10;Alquiler de casillero"></textarea></div>
+              <div class="form-group span2"><label>Itinerario (hora por hora)</label><textarea placeholder="08:00 – Recogida en hotel&#10;10:30 – Llegada a Chichén Itzá&#10;13:00 – Almuerzo libre (2 hrs)&#10;15:00 – Cenote&#10;18:30 – Regreso"></textarea></div>
+              <div class="form-group span2"><label>Recomendaciones para el cliente</label><textarea placeholder="Ropa ligera, bloqueador biodegradable, traje de baño bajo la ropa, zapatos cerrados, efectivo para propinas"></textarea></div>
+              <div class="form-group span2"><label>Restricciones</label><textarea placeholder="No apto para mujeres embarazadas · Edad mínima 5 años · No se permiten mascotas"></textarea></div>
+              <div class="form-group span2"><label>Política de cancelación</label><textarea placeholder="Cancelación gratuita hasta 24 horas antes del tour. Sin reembolso para cancelaciones con menos de 24 horas."></textarea></div>
+              <div class="form-group span2"><label>Texto prellenado para WhatsApp (para aliados y clientes)</label><textarea placeholder="🌴 ¡Hola! Te recomiendo este tour de Chichén Itzá desde Playa del Carmen. Incluye transporte, guía y cenote. Reserva en: [LINK]"></textarea></div>
+            </div>
+          </div>
+          <div class="form-card">
+            <h3>C. Fotografías y video</h3>
+            <div class="upload-zone">📁 Arrastra fotos aquí o haz clic para seleccionar<br><span style="font-size:9px;">JPG / PNG / WebP · Máx 10 MB por foto · Mín. 5 fotos, Máx. 20 · El sistema comprime y optimiza automáticamente</span></div>
+            <div class="photo-grid"><div class="photo-thumb">⭐ Principal</div><div class="photo-thumb">Foto 2</div><div class="photo-thumb">Foto 3</div><div class="photo-thumb">Foto 4</div><div class="photo-thumb">+ Añadir</div></div>
+            <p style="font-size:9px;color:#888;margin-top:5px;">Arrastra para reordenar. La primera foto es la principal. Sistema auto-convierte a WebP.</p>
+            <div class="form-grid" style="margin-top:9px;">
+              <div class="form-group"><label>Video (YouTube / Vimeo)</label><input type="text" placeholder="https://youtube.com/watch?v=..."></div>
+              <div class="form-group"><label>Video vertical para móvil (Reels / TikTok)</label><input type="text" placeholder="Link o subir archivo MP4 vertical"></div>
+            </div>
+          </div>
+          <div class="form-card">
+            <h3>D. Precios y tarifas</h3>
+            <div class="form-grid cols3">
+              <div class="form-group"><label>Moneda *</label><select><option>USD</option><option>MXN</option></select></div>
+              <div class="form-group"><label>Precio adulto *</label><input type="number" placeholder="85.00"></div>
+              <div class="form-group"><label>Precio tachado / sin descuento</label><input type="number" placeholder="100.00 → aparece tachado"></div>
+              <div class="form-group"><label>Precio niño</label><input type="number" placeholder="45.00"></div>
+              <div class="form-group"><label>Edad mín. niño</label><input type="number" placeholder="4"></div>
+              <div class="form-group"><label>Edad máx. niño</label><input type="number" placeholder="11"></div>
+              <div class="form-group"><label>Precio infante (0–3 años)</label><select><option>Gratis</option><option>Precio especial</option></select></div>
+              <div class="form-group"><label>Impuestos incluidos</label><select><option>Sí</option><option>No – se agregan al total</option></select></div>
+              <div class="form-group"><label>Precio grupo privado</label><input type="number" placeholder="Si aplica"></div>
+              <div class="form-group"><label>Costo interno (no visible al cliente)</label><input type="number" placeholder="Para cálculo de margen"></div>
+              <div class="form-group"><label>Comisión base aliado (%)</label><input type="number" placeholder="10"></div>
+              <div class="form-group"><label>Comisión especial este tour (%)</label><input type="number" placeholder="Si difiere del % global"></div>
+            </div>
+          </div>
+          <div class="form-card">
+            <h3>E. Descuentos y códigos</h3>
+            <div class="form-grid">
+              <div class="form-group"><label>Permitir código de descuento</label><select><option>Sí</option><option>No</option></select></div>
+              <div class="form-group"><label>Descuento automático (%)</label><input type="number" placeholder="0 = sin descuento automático"></div>
+              <div class="form-group"><label>Fecha inicio descuento</label><input type="date"></div>
+              <div class="form-group"><label>Fecha fin descuento</label><input type="date"></div>
+            </div>
+          </div>
+          <div class="form-card">
+            <h3>F. Frecuencia y operación</h3>
+            <div class="form-grid">
+              <div class="form-group span2">
+                <label>Días de operación *</label>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:3px;">
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;align-items:center;"><input type="checkbox" checked> Lun</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;align-items:center;"><input type="checkbox" checked> Mar</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;align-items:center;"><input type="checkbox" checked> Mié</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;align-items:center;"><input type="checkbox" checked> Jue</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;align-items:center;"><input type="checkbox" checked> Vie</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;align-items:center;"><input type="checkbox"> Sáb</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;align-items:center;"><input type="checkbox"> Dom</label>
+                </div>
+              </div>
+              <div class="form-group"><label>Duración del tour *</label><input type="text" placeholder="10 horas"></div>
+              <div class="form-group"><label>Horarios de salida</label><input type="text" placeholder="08:00, 09:00, 10:00"></div>
+              <div class="form-group"><label>Cupo mínimo para operar</label><input type="number" placeholder="2"></div>
+              <div class="form-group"><label>Cupo máximo por salida *</label><input type="number" placeholder="40"></div>
+              <div class="form-group"><label>Confirmación de reserva</label><select><option>Automática (inmediata)</option><option>Manual (requiere aprobación)</option></select></div>
+              <div class="form-group"><label>Horas límite para reservar antes</label><input type="number" placeholder="24"></div>
+              <div class="form-group span2"><label>Proveedor del tour + contacto (interno)</label><input type="text" placeholder="Nombre del proveedor, teléfono de emergencia"></div>
+              <div class="form-group span2"><label>Notas internas de operación</label><textarea placeholder="Instrucciones para el equipo de operaciones. No visible al cliente."></textarea></div>
+            </div>
+          </div>
+          <div class="form-card">
+            <h3>G. Pickup y transportación</h3>
+            <div class="form-grid">
+              <div class="form-group"><label>¿Incluye transporte? *</label><select><option>Sí – recogida en hotel</option><option>No – punto de encuentro fijo</option><option>Opcional (costo adicional)</option></select></div>
+              <div class="form-group"><label>Zonas de pickup cubiertas</label><input type="text" placeholder="Cancún, Playa del Carmen, Riviera Maya..."></div>
+              <div class="form-group span2"><label>Instrucciones de pickup para el cliente</label><textarea placeholder="Estar en el lobby del hotel 10 minutos antes. Busca la unidad con el letrero LastMinuteTours."></textarea></div>
+              <div class="form-group span2"><label>Punto de encuentro (si no hay pickup en hotel)</label><input type="text" placeholder="Dirección exacta o link de Google Maps"></div>
+            </div>
+          </div>
+          <div class="form-card">
+            <h3>H. SEO y marketing</h3>
+            <div class="form-grid">
+              <div class="form-group"><label>URL amigable</label><input type="text" placeholder="chichenitza-premier-cenote-playa"></div>
+              <div class="form-group"><label>Título SEO (Google)</label><input type="text" placeholder="Chichén Itzá + Cenote desde Playa del Carmen | LastMinuteTours"></div>
+              <div class="form-group span2"><label>Meta descripción (Google)</label><input type="text" placeholder="Tour Chichén Itzá con cenote. Incluye transporte, guía y entrada. Reserva online con confirmación inmediata."></div>
+              <div class="form-group span2"><label>Tags internos</label><input type="text" placeholder="chichenitza, ruinas, cenote, full-day, familia, playa-del-carmen"></div>
+            </div>
+          </div>
+          <div class="form-card">
+            <h3>I. Configuración de venta y pagos</h3>
+            <div class="form-grid cols3">
+              <div class="form-group"><label>Reserva en línea</label><select><option>Sí</option><option>No</option></select></div>
+              <div class="form-group"><label>Pago en línea</label><select><option>Sí</option><option>No – solo cotiza</option></select></div>
+              <div class="form-group"><label>Pago parcial / anticipo</label><select><option>No – pago total</option><option>Sí – anticipo 50%</option></select></div>
+              <div class="form-group span3">
+                <label>Métodos de pago habilitados</label>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:3px;">
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;"><input type="checkbox" checked> Tarjeta crédito/débito</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;"><input type="checkbox" checked> PayPal</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;"><input type="checkbox" checked> Stripe</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;"><input type="checkbox"> Mercado Pago</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;"><input type="checkbox"> Efectivo</label>
+                </div>
+              </div>
+              <div class="form-group"><label>Email notificación interna</label><input type="email" placeholder="operaciones@mexitour.mx"></div>
+              <div class="form-group"><label>WhatsApp notificación interna</label><input type="text" placeholder="+52 998 000 0000"></div>
+              <div class="form-group"><label>Confirmación automática al cliente</label><select><option>Sí – Email + WhatsApp</option><option>Solo Email</option><option>Manual</option></select></div>
+            </div>
+          </div>
+          <!-- J. ACCESIBILIDAD -->
+          <div class="form-card">
+            <h3>J. Accesibilidad y nivel de dificultad <span style="font-weight:400;color:#888;font-size:9px;">(GetYourGuide / Civitatis lo exigen)</span></h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nivel de dificultad física</label>
+                <select><option>Fácil – apto para todos</option><option>Moderado – caminata media</option><option>Activo – requiere buena condición</option><option>Intenso – ejercicio fuerte</option></select>
+              </div>
+              <div class="form-group">
+                <label>Apto para silla de ruedas</label>
+                <select><option>No</option><option>Sí – acceso total</option><option>Parcialmente accesible</option></select>
+              </div>
+              <div class="form-group">
+                <label>Apto para embarazadas</label>
+                <select><option>No recomendado</option><option>Sí, con precaución</option><option>Sí, sin restricciones</option></select>
+              </div>
+              <div class="form-group">
+                <label>Edad mínima</label>
+                <input type="number" placeholder="Ej: 4 años">
+              </div>
+              <div class="form-group">
+                <label>Apto para bebés / carriolas</label>
+                <select><option>No</option><option>Sí</option></select>
+              </div>
+              <div class="form-group">
+                <label>Permite mascotas</label>
+                <select><option>No</option><option>Sí</option></select>
+              </div>
+              <div class="form-group span2">
+                <label>Otras restricciones de accesibilidad</label>
+                <input type="text" placeholder="Ej: No apto para personas con problemas de espalda, vértigo, etc.">
+              </div>
+            </div>
+          </div>
+
+          <!-- K. VOUCHER Y CONFIRMACIÓN -->
+          <div class="form-card">
+            <h3>K. Voucher y confirmación <span style="font-weight:400;color:#888;font-size:9px;">(Viator / GetYourGuide lo incluyen)</span></h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Tipo de voucher aceptado</label>
+                <select><option>Digital (PDF en teléfono)</option><option>Impreso obligatorio</option><option>Digital o impreso</option></select>
+              </div>
+              <div class="form-group">
+                <label>Voucher en idioma</label>
+                <select><option>Español e Inglés</option><option>Solo Español</option><option>Solo Inglés</option></select>
+              </div>
+              <div class="form-group span2">
+                <label>Instrucciones para el voucher (texto visible en el PDF del cliente)</label>
+                <textarea placeholder="Ej: Presenta este voucher al abordar el camión. Llega al lobby de tu hotel 10 minutos antes de la hora indicada."></textarea>
+              </div>
+              <div class="form-group span2">
+                <label>Información adicional en voucher (info de contacto de operaciones)</label>
+                <input type="text" placeholder="Ej: WhatsApp de operaciones: +52 998 000 0000 (solo emergencias del día)">
+              </div>
+            </div>
+          </div>
+
+          <!-- L. VARIANTES Y OPCIONES -->
+          <div class="form-card">
+            <h3>L. Variantes del tour <span style="font-weight:400;color:#888;font-size:9px;">(GetYourGuide llama a esto "options" – hasta 8 por tour)</span></h3>
+            <div class="callout" style="margin-bottom:10px;">
+              <strong>¿Cuándo crear una variante vs un tour nuevo?</strong>
+              Si el mismo tour tiene diferencias en duración, idioma, tamaño de grupo o punto de salida → son variantes del mismo tour. Si es una experiencia completamente distinta → es un tour nuevo. Ejemplo: "Chichén Itzá Compartido" y "Chichén Itzá Privado" son variantes del mismo tour.
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>¿Tiene variantes?</label>
+                <select><option>No – tour único</option><option>Sí – agregar variantes</option></select>
+              </div>
+              <div class="form-group">
+                <label>Tipo de variante</label>
+                <select><option>Compartido vs Privado</option><option>Con almuerzo vs Sin almuerzo</option><option>Idioma (ES / EN)</option><option>Duración (medio día / día completo)</option><option>Punto de salida diferente</option></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- M. SUPLEMENTO POR VIAJERO SOLO -->
+          <div class="form-card">
+            <h3>M. Suplemento individual y mínimo de participantes <span style="font-weight:400;color:#888;font-size:9px;">(Civitatis lo aplica)</span></h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Mínimo de participantes para operar</label>
+                <input type="number" placeholder="Ej: 2">
+              </div>
+              <div class="form-group">
+                <label>Suplemento por reserva individual (1 persona)</label>
+                <input type="text" placeholder="Ej: +$15 USD o No aplica">
+              </div>
+              <div class="form-group span2">
+                <label>Mensaje al cliente si reserva solo</label>
+                <input type="text" placeholder="Ej: Al viajar solo, se aplica un suplemento de $15 USD por los costos fijos del tour compartido.">
+              </div>
+            </div>
+          </div>
+
+          <!-- N. PALABRAS CLAVE PARA BÚSQUEDA -->
+          <div class="form-card">
+            <h3>N. Palabras clave y categorías para búsqueda interna <span style="font-weight:400;color:#888;font-size:9px;">(GetYourGuide recomienda hasta 15 keywords)</span></h3>
+            <div class="form-grid">
+              <div class="form-group span2">
+                <label>Keywords (máx. 15, separadas por coma)</label>
+                <input type="text" placeholder="chichenitza, cenote, ruinas mayas, full day, familia, cancun, playa del carmen, arqueologico, yucatan, patrimonio unesco">
+              </div>
+              <div class="form-group span2">
+                <label>Categorías adicionales para filtros internos</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:3px;">
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;"><input type="checkbox"> Más vendido</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;"><input type="checkbox"> Familiar</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;"><input type="checkbox"> Patrimonio UNESCO</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;"><input type="checkbox"> Incluye comida</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;"><input type="checkbox"> Incluye transporte</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;"><input type="checkbox"> Guía incluido</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;"><input type="checkbox"> Entrada incluida</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;"><input type="checkbox"> Apto niños</label>
+                  <label style="font-size:10px;text-transform:none;letter-spacing:0;display:flex;gap:2px;"><input type="checkbox"> Last Minute disponible</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:7px;padding:3px 0 7px;">
+            <button class="btn-secondary">Duplicar tour</button>
+            <button class="btn-secondary">👁 Vista previa</button>
+            <button class="btn-secondary">Guardar borrador</button>
+            <button class="btn-primary" style="padding:8px 18px;">✓ Publicar tour</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="s7">
+  <div class="section-number">Sección 07</div>
+  <h2>Sistema de Aliados Turísticos</h2>
+  <h3>7.1 Nombre del programa</h3>
+  <div class="callout">
+    <strong>Nombre definido: "Aliados Turísticos"</strong>
+    El N1 se llama Aliado Turístico. El N2 se llama Aliado Referido.
+  </div>
+  <h3>7.2 Estructura de los dos niveles</h3>
+  <table>
+    <tr><th>Nivel</th><th>Nombre</th><th>Cómo entra</th><th>Qué gana</th></tr>
+    <tr><td>Plataforma</td><td>Operador</td><td>—</td><td>Margen neto de cada venta</td></tr>
+    <tr><td>Nivel 1</td><td><strong>Aliado Turístico</strong></td><td>El admin lo da de alta</td><td>10% de sus ventas directas + 2% residual por ventas de sus referidos N2</td></tr>
+    <tr><td>Nivel 2</td><td><strong>Aliado Referido</strong></td><td>Un N1 lo invita con su código</td><td>10% de sus ventas directas. No tiene residual.</td></tr>
+  </table>
+  <h3>7.3 Diagrama de distribución de comisiones</h3>
+  <div class="wireframe-container">
+    <div class="wireframe-label">💰 Cómo se distribuye cada $100 vendidos</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div style="background:white;border-radius:6px;padding:13px;border:1px solid #e8e8e8;">
+        <div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">Escenario A – Aliado N1 vende directamente</div>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+          <div style="text-align:center;"><div style="font-size:8px;color:#888;">Cliente paga</div><div style="font-size:16px;font-weight:700;">$100</div></div>
+          <div style="font-size:14px;color:#ccc;">→</div>
+          <div style="background:#e8fdf0;border:2px solid #0a9960;border-radius:6px;padding:8px 11px;text-align:center;">
+            <div style="font-size:8px;color:#0a6640;font-weight:700;">Aliado N1</div>
+            <div style="font-size:16px;font-weight:700;color:#0a6640;">$10</div>
+            <div style="font-size:8px;color:#888;">10% directo</div>
+          </div>
+          <div style="font-size:12px;color:#ccc;">+</div>
+          <div style="background:#f0f5ff;border:2px solid #2060cc;border-radius:6px;padding:8px 11px;text-align:center;">
+            <div style="font-size:8px;color:#2060cc;font-weight:700;">Plataforma</div>
+            <div style="font-size:16px;font-weight:700;color:#0a3d2e;">$90</div>
+            <div style="font-size:8px;color:#888;">90% restante</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:white;border-radius:6px;padding:13px;border:1px solid #e8e8e8;">
+        <div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">Escenario B – Aliado Referido N2 vende</div>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+          <div style="text-align:center;"><div style="font-size:8px;color:#888;">Cliente paga</div><div style="font-size:16px;font-weight:700;">$100</div></div>
+          <div style="font-size:14px;color:#ccc;">→</div>
+          <div style="background:#fff3e0;border:2px solid #ff9800;border-radius:6px;padding:8px 11px;text-align:center;">
+            <div style="font-size:8px;color:#e65100;font-weight:700;">Aliado N2</div>
+            <div style="font-size:16px;font-weight:700;color:#e65100;">$10</div>
+            <div style="font-size:8px;color:#888;">10% directo</div>
+          </div>
+          <div style="font-size:12px;color:#ccc;">+</div>
+          <div style="background:#e8fdf0;border:2px solid #0a9960;border-radius:6px;padding:8px 11px;text-align:center;">
+            <div style="font-size:8px;color:#0a6640;font-weight:700;">N1 (residual)</div>
+            <div style="font-size:16px;font-weight:700;color:#0a6640;">$2</div>
+            <div style="font-size:8px;color:#888;">2% por red</div>
+          </div>
+          <div style="font-size:12px;color:#ccc;">+</div>
+          <div style="background:#f0f5ff;border:2px solid #2060cc;border-radius:6px;padding:8px 11px;text-align:center;">
+            <div style="font-size:8px;color:#2060cc;font-weight:700;">Plataforma</div>
+            <div style="font-size:16px;font-weight:700;color:#0a3d2e;">$88</div>
+            <div style="font-size:8px;color:#888;">88% restante</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="callout amber" style="margin-top:11px;margin-bottom:0;">
+      <strong>Nota de configuración</strong>
+      Los porcentajes (10% N1, 2% residual) son el punto de partida. El admin puede cambiarlos desde el panel de configuración sin tocar código. También se puede establecer un % diferente por tour específico.
+    </div>
+  </div>
+  <h3>7.4 Formas de atribuir una venta a un Aliado</h3>
+  <table>
+    <tr><th>Método</th><th>Descripción</th><th>Prioridad</th></tr>
+    <tr><td>Código escrito en checkout</td><td>El cliente escribe la clave del aliado en el campo de descuento</td><td>Mayor</td></tr>
+    <tr><td>Link personalizado</td><td>El cliente entra desde tours.mx/r/LUISPLAYA y compra</td><td>Alta</td></tr>
+    <tr><td>QR personalizado</td><td>El cliente escanea el QR del aliado. Redirige al link.</td><td>Alta</td></tr>
+    <tr><td>Cookie de seguimiento</td><td>Si el cliente entra por link pero no escribe código: cookie de 30 días asigna la venta al aliado del link</td><td>Media</td></tr>
+    <tr><td>Asignación manual por admin</td><td>El admin puede asignar una venta a un aliado con motivo registrado</td><td>Excepcional</td></tr>
+  </table>
+</div>
+
+<div class="section" id="s8">
+  <div class="section-number">Sección 08</div>
+  <h2>Panel Administrativo – Gestión de Aliados</h2>
+  <h3>8.1 Campos del formulario de alta de Aliado</h3>
+  <div class="two-col">
+    <div>
+      <h4>A. Datos personales</h4>
+      <table>
+        <tr><th>Campo</th><th>Req.</th></tr>
+        <tr><td>Nombre completo</td><td><span class="badge req">Sí</span></td></tr>
+        <tr><td>Nombre comercial / Apodo</td><td><span class="badge opt">Opt.</span></td></tr>
+        <tr><td>Tipo de aliado (Concierge / Taxista / Guía / Recepcionista / Agencia / Airbnb / Restaurante / Bar / Hotel / Otro)</td><td><span class="badge opt">Opt.</span></td></tr>
+        <tr><td>Teléfono / WhatsApp</td><td><span class="badge req">Sí</span></td></tr>
+        <tr><td>Correo electrónico</td><td><span class="badge req">Sí</span></td></tr>
+        <tr><td>Estatus (Activo / Pendiente / Suspendido / Inactivo / Bloqueado)</td><td><span class="badge req">Sí</span></td></tr>
+      </table>
+      <h4 style="margin-top:14px;">C. Relación de red</h4>
+      <table>
+        <tr><th>Campo</th><th>Req.</th></tr>
+        <tr><td>Aliado patrocinador (quién lo invitó)</td><td><span class="badge opt">Si N2</span></td></tr>
+        <tr><td>Nivel (N1 directo / N2 referido)</td><td>Auto</td></tr>
+        <tr><td>Código usado para registrarse</td><td>Auto</td></tr>
+        <tr><td>Número de aliados referidos</td><td>Auto</td></tr>
+        <tr><td>Responsable de seguimiento (admin)</td><td><span class="badge opt">Opt.</span></td></tr>
+      </table>
+    </div>
+    <div>
+      <h4>B. Código y acceso del Aliado</h4>
+      <div class="callout" style="margin-bottom:9px;">
+        <strong>Reglas de la clave única</strong>
+        Solo MAYÚSCULAS y números. Sin caracteres especiales excepto guión (–). Longitud: 4–12 caracteres. Se auto-sugiere al ingresar el nombre. El aliado puede elegir la suya si está disponible. Funciona también como código de descuento.
+      </div>
+      <div style="margin-bottom:8px;">
+      </div>
+      <table>
+        <tr><th>Campo</th><th>Req.</th></tr>
+        <tr><td>Clave única del Aliado</td><td><span class="badge req">Sí</span></td></tr>
+        <tr><td>Link personalizado (tours.mx/r/CLAVE)</td><td>Auto</td></tr>
+        <tr><td>QR personalizado (PNG descargable)</td><td>Auto</td></tr>
+        <tr><td>Código activo: Sí / No</td><td><span class="badge req">Sí</span></td></tr>
+        <tr><td>Historial de cambios de código</td><td>Auto</td></tr>
+      </table>
+      <h4 style="margin-top:14px;">D. Datos bancarios</h4>
+      <table>
+        <tr><th>Campo</th><th>Req.</th></tr>
+        <tr><td>Banco</td><td><span class="badge req">Para cobro</span></td></tr>
+        <tr><td>Titular de la cuenta</td><td><span class="badge req">Para cobro</span></td></tr>
+        <tr><td>CLABE interbancaria (18 dígitos, validación automática)</td><td><span class="badge req">Para cobro</span></td></tr>
+        <tr><td>Número de tarjeta (alternativo)</td><td><span class="badge opt">Opt.</span></td></tr>
+        <tr><td>Comprobante bancario (archivo)</td><td><span class="badge opt">Reco.</span></td></tr>
+        <tr><td>Estatus validación (Pendiente / Validado / Rechazado)</td><td>Auto</td></tr>
+      </table>
+      <p style="font-size:11px;color:#888;margin-top:5px;">⚠️ El primer pago a un aliado requiere validación manual del admin, sin excepción.</p>
+    </div>
+  </div>
+  <h3>8.2 Configuración de comisión por aliado</h3>
+  <table>
+    <tr><th>Campo</th><th>Descripción</th></tr>
+    <tr><td>Comisión directa (%)</td><td>Default global o personalizada para este aliado específico</td></tr>
+    <tr><td>Comisión residual por referidos (%)</td><td>Porcentaje sobre ventas de sus aliados referidos N2</td></tr>
+    <tr><td>Comisión especial por tour</td><td>% diferente para tours específicos asignados a este aliado</td></tr>
+    <tr><td>Comisión especial por temporada</td><td>% mayor en temporada alta como incentivo de ventas</td></tr>
+    <tr><td>Comisión bloqueada</td><td>Sí / No. Si está bloqueada, no genera pago aunque haya ventas. Requiere motivo registrado.</td></tr>
+    <tr><td>Saldo actual por pagar</td><td>Total acumulado pendiente de depositarle en el próximo corte</td></tr>
+  </table>
+</div>
+
+<div class="section" id="s9">
+  <div class="section-number">Sección 09</div>
+  <h2>Panel del Aliado – Dashboard Personal</h2>
+  <div class="wireframe-container">
+    <div class="wireframe-label">📱 Dashboard del Aliado – Vista móvil</div>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:9px;color:#888;text-align:center;margin-bottom:5px;">Pantalla 1 – Inicio</div>
+        <div class="mobile-frame">
+          <div class="mobile-notch"><div></div></div>
+          <div>
+            <div class="ui-navbar"><span class="logo" style="font-size:11px;">Mi Panel Aliado</span><span style="font-size:10px;color:#7ecba8;">LUISPLAYA</span></div>
+            <div style="padding:10px 11px;">
+              <div style="margin-bottom:9px;">
+                <div style="font-size:12px;font-weight:700;color:#0a3d2e;">¡Hola, Luis! 👋</div>
+                <div style="font-size:9px;color:#888;">Tu código: <strong style="color:#0a9960;font-size:11px;">LUISPLAYA</strong></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px;">
+                <div style="background:#e8fdf0;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:8px;color:#666;">Comisión directa</div><div style="font-size:15px;font-weight:700;color:#0a6640;">$450</div><div style="font-size:8px;color:#888;">5 ventas</div></div>
+                <div style="background:#fff3e0;border-radius:6px;padding:8px;text-align:center;"><div style="font-size:8px;color:#666;">Residual referidos</div><div style="font-size:15px;font-weight:700;color:#e65100;">$160</div><div style="font-size:8px;color:#888;">mi 2%</div></div>
+                <div style="background:#f0f5ff;border-radius:6px;padding:8px;text-align:center;grid-column:span 2;"><div style="font-size:8px;color:#555;font-weight:700;">TOTAL A COBRAR</div><div style="font-size:18px;font-weight:700;color:#0a3d2e;">$610 MXN</div><div style="font-size:8px;color:#2060cc;">Próximo pago: Viernes 20 Jun</div></div>
+              </div>
+              <div style="background:#0a3d2e;border-radius:6px;padding:9px;margin-bottom:9px;">
+                <div style="font-size:8px;color:#7ecba8;margin-bottom:2px;">Tu link de ventas:</div>
+                <div style="font-size:9px;color:white;margin-bottom:5px;">tours.mx/r/LUISPLAYA</div>
+                <div style="display:flex;gap:4px;">
+                  <button style="flex:1;background:#0a9960;color:white;border:none;border-radius:3px;padding:4px;font-size:8px;font-weight:700;">📋 Copiar link</button>
+                  <button style="flex:1;background:rgba(255,255,255,0.1);color:white;border:1px solid rgba(255,255,255,0.2);border-radius:3px;padding:4px;font-size:8px;">Ver QR</button>
+                  <button style="flex:1;background:#25d366;color:white;border:none;border-radius:3px;padding:4px;font-size:8px;font-weight:700;">WhatsApp</button>
+                </div>
+              </div>
+              <div style="font-size:10px;font-weight:700;margin-bottom:5px;">Mis Aliados Referidos</div>
+              <div style="background:white;border:1px solid #e8e8e8;border-radius:6px;overflow:hidden;">
+                <div style="padding:6px 8px;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;font-size:9px;"><span>Juan Pérez · JUAN10</span><span style="color:#0a6640;font-weight:700;">$80</span></div>
+                <div style="padding:6px 8px;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;font-size:9px;"><span>María García · MARIAPDC</span><span style="color:#0a6640;font-weight:700;">$48</span></div>
+                <div style="padding:6px 8px;display:flex;justify-content:space-between;font-size:9px;color:#888;"><span>⚠️ Ana Gómez (4 meses sin ventas)</span><span style="color:#ff9800;">$0</span></div>
+              </div>
+            </div>
+            <div class="ui-bottom-nav">
+              <div class="nav-item active"><span class="icon">📊</span>Inicio</div>
+              <div class="nav-item"><span class="icon">💰</span>Cobros</div>
+              <div class="nav-item"><span class="icon">👥</span>Referidos</div>
+              <div class="nav-item"><span class="icon">📣</span>Material</div>
+              <div class="nav-item"><span class="icon">⚙️</span>Cuenta</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:9px;color:#888;text-align:center;margin-bottom:5px;">Pantalla 2 – Pagos</div>
+        <div class="mobile-frame">
+          <div class="mobile-notch"><div></div></div>
+          <div>
+            <div class="ui-navbar"><span style="font-size:10px;">← Volver</span><span style="font-size:11px;font-weight:700;">Mis Pagos</span><span></span></div>
+            <div style="padding:10px 11px;">
+              <div style="background:#0a3d2e;color:white;border-radius:6px;padding:9px;text-align:center;margin-bottom:9px;">
+                <div style="font-size:8px;color:#7ecba8;">Saldo disponible a cobrar</div>
+                <div style="font-size:20px;font-weight:700;">$610.00 MXN</div>
+                <div style="font-size:8px;color:#7ecba8;">Próximo depósito: Viernes 20 Jun</div>
+              </div>
+              <div style="font-size:10px;font-weight:700;margin-bottom:6px;">Historial de depósitos</div>
+              <div style="background:white;border:1px solid #e8e8e8;border-radius:6px;overflow:hidden;margin-bottom:9px;">
+                <div style="padding:8px;border-bottom:1px solid #f0f0f0;">
+                  <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;"><span>Semana 23 – Jun 2026</span><span style="color:#0a6640;">$3,200</span></div>
+                  <div style="font-size:8px;color:#888;margin-top:1px;">Vie 13 Jun · BBVA · ✅ Depositado</div>
+                </div>
+                <div style="padding:8px;border-bottom:1px solid #f0f0f0;">
+                  <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;"><span>Semana 22 – Jun 2026</span><span style="color:#0a6640;">$1,850</span></div>
+                  <div style="font-size:8px;color:#888;margin-top:1px;">Vie 6 Jun · BBVA · ✅ Depositado</div>
+                </div>
+                <div style="padding:8px;">
+                  <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;"><span>Semana 21 – May 2026</span><span style="color:#0a6640;">$2,440</span></div>
+                  <div style="font-size:8px;color:#888;margin-top:1px;">Vie 30 May · BBVA · ✅ Depositado</div>
+                </div>
+              </div>
+              <div style="background:#f5f5f5;border-radius:6px;padding:9px;">
+                <div style="font-size:9px;font-weight:700;margin-bottom:4px;">Cuenta registrada</div>
+                <div style="font-size:9px;color:#555;">Banco: BBVA Bancomer</div>
+                <div style="font-size:9px;color:#555;">CLABE: ••••••••••••4521</div>
+                <div style="font-size:9px;color:#555;">Titular: Luis Hernández Pérez</div>
+                <div style="font-size:9px;color:#0a6640;margin-top:3px;">✅ Cuenta validada</div>
+                <button style="margin-top:6px;font-size:8px;color:#0a3d2e;background:none;border:1px solid #0a3d2e;border-radius:3px;padding:3px 7px;">Actualizar datos bancarios</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="callout blue">
+    <strong>Acceso al panel del Aliado – Dos opciones de login</strong>
+    1. <strong>Email + contraseña</strong> (estándar, para aliados con correo activo).<br>
+    2. <strong>Código de Aliado + número de teléfono</strong> (sin contraseña) — ideal para conserjes, taxistas y personas menos técnicas que solo necesitan ver su saldo y código. Esta opción reduce la fricción de registro y evita el "olvidé mi contraseña".
+  </div>
+  <h3>9.1 Módulos del panel del Aliado</h3>
+  <table>
+    <tr><th>Módulo</th><th>Qué ve / qué puede hacer</th></tr>
+    <tr><td><strong>Dashboard</strong></td><td>Comisión directa del período, comisión residual de referidos, total a cobrar, próxima fecha de pago, ventas del mes</td></tr>
+    <tr><td><strong>Mi clave y link</strong></td><td>Código prominente, copiar link, ver QR, compartir por WhatsApp con un toque</td></tr>
+    <tr><td><strong>Mis ventas</strong></td><td>Lista: fecha, cliente (iniciales por privacidad), tour, monto, comisión generada. Filtro semana / mes.</td></tr>
+    <tr><td><strong>Mis Aliados Referidos</strong></td><td>
+      Lista completa de todos los aliados que el N1 ha referido, con los siguientes datos por cada uno:<br><br>
+      • <strong>Nombre</strong> y clave del referido<br>
+      • <strong>Estatus</strong>: Activo / Inactivo / En riesgo (mes 3–5 sin ventas) / Liberado<br>
+      • <strong>Ventas del mes</strong>: número de tours vendidos y monto total<br>
+      • <strong>Ventas históricas</strong>: total acumulado desde que se unió<br>
+      • <strong>Comisión residual generada</strong> para el N1 (su 2%)<br>
+      • <strong>Última venta</strong>: fecha de la venta más reciente<br>
+      • <strong>Alerta de inactividad</strong>: badge naranja si lleva +3 meses sin vender, rojo si lleva +5 meses<br>
+      • <strong>Botón "Ver detalle"</strong>: abre el historial completo de ventas de ese referido
+    </td></tr>
+    <tr><td><strong>Mis pagos</strong></td><td>Saldo disponible, historial de cada depósito con fecha, monto, banco y comprobante</td></tr>
+    <tr><td><strong>Datos bancarios</strong></td><td>Ver su CLABE registrada y solicitar cambio (requiere aprobación del admin)</td></tr>
+    <tr><td><strong>Material de ventas</strong></td><td>Descargar: flyers, imágenes para WhatsApp, mensajes prellenados, QR por tour, catálogo digital, tarjeta con su código</td></tr>
+    <tr><td><strong>Avisos</strong></td><td>Notificaciones del operador: nuevos tours, promociones, cambios de comisión</td></tr>
+  </table>
+  <div class="ascii-box">EJEMPLO DE MENSAJE PRELLENADO PARA WHATSAPP (material descargable del aliado):
+
+"🌴 ¡Hola! Trabajo con LastMinuteTours en Cancún y Riviera Maya.
+Te puedo recomendar estos tours increíbles:
+
+✅ Chichén Itzá + Cenote – desde $65 USD
+✅ Tulum + Cenote + Playa – desde $55 USD
+✅ Isla Mujeres en Catamarán – desde $85 USD
+
+👇 Reserva directo y usa mi código para descuento:
+https://tours.mx/r/LUISPLAYA
+Código: LUISPLAYA
+
+¿Quieres más info o tienes dudas? 😊"</div>
+</div>
+
+<div class="section" id="s10">
+  <div class="section-number">Sección 10</div>
+  <h2>Comisiones – Estados, Reglas y Ciclo de Pago</h2>
+  <h3>10.1 Estados de una comisión</h3>
+  <table>
+    <tr><th>Estado</th><th>Descripción</th><th>Siguiente paso</th></tr>
+    <tr><td>🕐 Pendiente por confirmar</td><td>Reserva realizada, pago no confirmado aún</td><td>Esperar confirmación de pasarela</td></tr>
+    <tr><td>✅ Confirmada</td><td>Pago confirmado. Comisión válida para el corte semanal.</td><td>Acumular hasta el corte</td></tr>
+    <tr><td>💳 Pendiente de pago</td><td>Corte ya realizado. Lista para depositarse.</td><td>Admin realiza depósito</td></tr>
+    <tr><td>✅ Pagada</td><td>Depósito realizado y confirmado</td><td>Fin</td></tr>
+    <tr><td>❌ Cancelada</td><td>La reserva se canceló o hubo reembolso</td><td>Descontar del saldo pendiente</td></tr>
+    <tr><td>🔒 Retenida</td><td>Bloqueada por revisión o incumplimiento</td><td>Admin desbloquea o cancela</td></tr>
+    <tr><td>🔍 En revisión</td><td>Requiere validación manual del admin</td><td>Admin resuelve</td></tr>
+    <tr><td>✏️ Ajustada manualmente</td><td>Admin modificó el monto. Motivo obligatorio registrado.</td><td>Historial inmutable</td></tr>
+  </table>
+  <h3>10.2 Base de cálculo</h3>
+  <div class="callout amber">
+    <strong>Recomendación: Comisión sobre monto neto</strong>
+    La comisión se calcula sobre el monto neto cobrado después de descuentos, sin impuestos ni cargos de pasarela. Esto protege el margen del operador cuando se aplican descuentos y es más fácil de auditar. El panel muestra el desglose completo en cada venta.
+  </div>
+  <h3>10.3 Ciclo semanal de pago de comisiones</h3>
+  <table>
+    <tr><th>Día</th><th>Acción</th></tr>
+    <tr><td><strong>Domingo</strong></td><td>Corte del período. El sistema cierra todas las comisiones confirmadas de Lunes a Domingo.</td></tr>
+    <tr><td><strong>Lunes</strong></td><td>El admin recibe reporte automático de comisiones pendientes de pago.</td></tr>
+    <tr><td><strong>Mar – Jue</strong></td><td>Revisión y validación. El admin aprueba, retiene o ajusta comisiones con motivo.</td></tr>
+    <tr><td><strong>Viernes</strong></td><td>Depósito SPEI a todos los aliados con datos validados y saldo ≥ $500 MXN.</td></tr>
+    <tr><td><strong>Vie – Sáb</strong></td><td>Sistema envía confirmación de depósito: Email + WhatsApp a cada aliado con monto y comprobante.</td></tr>
+  </table>
+  <h3>10.4 Funciones del panel de comisiones para el admin</h3>
+  <ul class="spec-list">
+    <li>Lista de todos los aliados con comisión pendiente, monto exacto y desglose (directa + residual)</li>
+    <li>Datos bancarios listos para transferencia: CLABE y banco de cada aliado</li>
+    <li>Estado por aliado: Pendiente / Aprobado / Depositado / Retenido</li>
+    <li>Botón "Marcar como depositado" + subir comprobante SPEI</li>
+    <li>Exportación a Excel con todos los campos para hacer transferencias en banca en línea</li>
+    <li>Ajuste manual de comisión con motivo obligatorio y registro del admin que lo hizo</li>
+    <li>Historial completo de todos los pagos realizados: fecha, monto, comprobante, aliado</li>
+    <li>Filtros: por semana, por aliado, por estatus, por banco, por monto</li>
+  </ul>
+</div>
+
+<div class="section" id="s11">
+  <div class="section-number">Sección 11</div>
+  <h2>Reglas del Sistema de Red Multinivel (10 Reglas)</h2>
+  <div class="rule-box">
+    <div><span class="rule-num">1</span><span class="rule-title">Inactividad del Aliado Referido (6 meses)</span></div>
+    <div class="rule-body">Si un Aliado Referido N2 no genera ninguna venta en 6 meses consecutivos, el sistema lo desvincula automáticamente del N1. Pasa a estado "Libre" y puede ser reclutado por otro aliado.<br><br>Alertas automáticas: mes 3 → aviso al N1. Mes 5 → aviso al N1 y al referido. Mes 6 → desvinculación.</div>
+    <div class="rule-text">"Si un Aliado Referido no registra ventas durante 6 meses consecutivos, la empresa podrá liberarlo de la red original y dejarlo disponible para reasignación o reactivación comercial."</div>
+  </div>
+  <div class="rule-box">
+    <div><span class="rule-num">2</span><span class="rule-title">Activación obligatoria del N1 para cobrar el 2% residual</span></div>
+    <div class="rule-body">Para que un Aliado N1 pueda cobrar la comisión residual del 2% generada por sus referidos, él mismo debe haber realizado al menos 1 venta directa propia en los últimos 90 días. Esto garantiza que el N1 permanezca activo y no viva solo del trabajo de sus referidos.</div>
+    <div class="rule-text">"La comisión del 2% sobre ventas de aliados referidos se paga únicamente si el aliado patrocinador ha generado al menos una venta directa propia en los últimos 90 días."</div>
+  </div>
+  <div class="rule-box">
+    <div><span class="rule-num">3</span><span class="rule-title">Seguimiento comercial de referidos</span></div>
+    <div class="rule-body">El aliado que invite a otros tiene la responsabilidad de capacitarlos y apoyarlos. La comisión del 2% existe como incentivo por ese seguimiento real, no solo por el registro inicial.</div>
+    <div class="rule-text">"El asociado que invite nuevos aliados deberá capacitarlos, darles seguimiento y apoyarlos. La comisión de segundo nivel es un incentivo por seguimiento real, no únicamente por registro."</div>
+  </div>
+  <div class="rule-box">
+    <div><span class="rule-num">4</span><span class="rule-title">Máximo dos niveles – Sin excepciones</span></div>
+    <div class="rule-body">La red es estrictamente: Empresa → Aliado N1 → Aliado Referido N2. Un N2 no puede tener referidos con comisión residual. Si un N2 quiere crecer y tener su propia red, el admin puede promoverlo a N1.</div>
+  </div>
+  <div class="rule-box">
+    <div><span class="rule-num">5</span><span class="rule-title">Comisión solo sobre ventas pagadas</span></div>
+    <div class="rule-body">La comisión se genera solo cuando la reserva está pagada y confirmada. Si el cliente cancela, hace no-show o pide reembolso, la comisión se cancela o se descuenta del siguiente corte semanal.</div>
+  </div>
+
+  <div class="rule-box">
+    <div><span class="rule-num">7</span><span class="rule-title">Monto mínimo para depósito semanal</span></div>
+    <div class="rule-text">"El pago de comisiones se realizará cuando el saldo acumulado sea igual o mayor a $500 MXN. Si el saldo es menor, se acumula para el siguiente corte semanal."</div>
+  </div>
+  <div class="rule-box">
+    <div><span class="rule-num">8</span><span class="rule-title">Comisión sobre monto neto (después de descuentos)</span></div>
+    <div class="rule-body">La comisión se calcula sobre el precio neto cobrado después de descuentos, sin incluir impuestos ni cargos de la pasarela de pago. El panel admin muestra el desglose en cada transacción.</div>
+  </div>
+  <div class="rule-box">
+    <div><span class="rule-num">9</span><span class="rule-title">Causas de bloqueo de un Aliado</span></div>
+    <div class="rule-body">El admin puede bloquear a un aliado por: uso indebido de códigos, fraude, promesas falsas al cliente, publicidad engañosa, alteración de precios, quejas graves o uso de marca sin autorización. El bloqueo suspende todas sus comisiones.</div>
+  </div>
+  <div class="rule-box">
+    <div><span class="rule-num">10</span><span class="rule-title">Historial inmutable de comisiones</span></div>
+    <div class="rule-body">Cualquier ajuste manual a una comisión requiere motivo obligatorio y queda registrado con el nombre del admin, fecha y hora. Las ventas ya pagadas no se modifican; solo se crean notas de ajuste. Todo cambio es auditable.</div>
+  </div>
+</div>
+
+<div class="section" id="s12">
+  <div class="section-number">Sección 12</div>
+  <h2>Módulo de Traslados con Cotizador</h2>
+  <div class="wireframe-container">
+    <div class="wireframe-label">📱 Cotizador de Traslados – Vista móvil</div>
+    <div class="mobile-frame" style="max-width:248px;margin:0 auto;">
+      <div class="mobile-notch"><div></div></div>
+      <div>
+        <div class="ui-navbar"><span class="logo" style="font-size:11px;">🚐 Cotizar Traslado</span></div>
+        <div style="padding:10px 11px;">
+          <div style="display:flex;gap:5px;margin-bottom:9px;">
+            <button style="flex:1;background:#0a9960;color:white;border:none;border-radius:5px;padding:7px;font-size:10px;font-weight:700;">Solo ida</button>
+            <button style="flex:1;background:white;border:1px solid #ddd;border-radius:5px;padding:7px;font-size:10px;color:#555;">Redondo</button>
+          </div>
+          <div style="margin-bottom:7px;">
+            <div style="font-size:9px;font-weight:700;color:#555;margin-bottom:2px;">ORIGEN</div>
+            <select style="width:100%;border:1px solid #ddd;border-radius:5px;padding:6px 8px;font-size:10px;">
+              <option>Aeropuerto Cancún Terminal 2</option>
+              <option>Aeropuerto Cancún Terminal 3</option>
+              <option>Mi hotel (escribir nombre)</option>
+            </select>
+          </div>
+          <div style="margin-bottom:7px;">
+            <div style="font-size:9px;font-weight:700;color:#555;margin-bottom:2px;">DESTINO</div>
+            <select style="width:100%;border:1px solid #ddd;border-radius:5px;padding:6px 8px;font-size:10px;">
+              <option>Cancún Zona Hotelera</option>
+              <option>Playa del Carmen</option>
+              <option>Tulum</option>
+              <option>Puerto Morelos</option>
+              <option>Riviera Maya</option>
+              <option>Otro (especificar)</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:7px;">
+            <div><div style="font-size:9px;font-weight:700;color:#555;margin-bottom:2px;">FECHA</div><input type="date" style="width:100%;border:1px solid #ddd;border-radius:5px;padding:5px;font-size:9px;"></div>
+            <div><div style="font-size:9px;font-weight:700;color:#555;margin-bottom:2px;">HORA VUELO</div><input type="time" style="width:100%;border:1px solid #ddd;border-radius:5px;padding:5px;font-size:9px;"></div>
+          </div>
+          <div style="border:1px solid #e8e8e8;border-radius:5px;padding:7px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:10px;font-weight:700;">Pasajeros</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="border:1px solid #ddd;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;">−</span>
+              <span style="font-size:12px;font-weight:700;">4</span>
+              <span style="border:1px solid #ddd;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;background:#0a9960;color:white;">+</span>
+            </div>
+          </div>
+          <div style="margin-bottom:7px;">
+            <div style="font-size:9px;font-weight:700;color:#555;margin-bottom:2px;">NÚMERO DE VUELO</div>
+            <input type="text" placeholder="Ej: AA123 · AM456" style="width:100%;border:1px solid #ddd;border-radius:5px;padding:6px 8px;font-size:10px;">
+          </div>
+          <div style="border:1px solid #ffd54f;background:#fffde7;border-radius:5px;padding:6px 8px;margin-bottom:9px;display:flex;gap:4px;align-items:center;">
+            <span>🏷️</span>
+            <input placeholder="Código de descuento" style="flex:1;border:none;background:transparent;font-size:9px;outline:none;">
+            <button style="background:#ff9800;color:white;border:none;border-radius:3px;padding:3px 6px;font-size:8px;font-weight:700;">OK</button>
+          </div>
+          <div style="background:#0a3d2e;color:white;border-radius:6px;padding:9px;text-align:center;">
+            <div style="font-size:8px;color:#7ecba8;">Precio estimado (Van privada para 4 pax)</div>
+            <div style="font-size:18px;font-weight:700;">$80 USD</div>
+            <button style="background:#0a9960;color:white;border:none;border-radius:14px;padding:7px;font-size:10px;font-weight:700;width:100%;margin-top:6px;">Reservar traslado</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="callout blue" style="margin-bottom:12px;">
+    <strong>Referencia: mejores prácticas de Amstar, Suntransfers, Happy Shuttle, eTransfers y Viator Transfers Cancún</strong>
+    Las plataformas líderes de traslados en CUN comparten tres diferenciadores clave: (1) monitoreo en tiempo real del vuelo para ajustar pickup si hay retraso, (2) el conductor espera con letrero con el nombre del pasajero, (3) notificación por WhatsApp con foto del conductor antes de la llegada. Estos tres puntos deben implementarse.
+  </div>
+
+  <h3>12.1 Campos del cotizador de traslados</h3>
+  <table>
+    <tr><th>Campo</th><th>Descripción</th><th>Req.</th></tr>
+    <tr><td>Tipo de servicio</td><td>Solo ida / Viaje redondo (botones de selección visibles)</td><td><span class="badge req">Sí</span></td></tr>
+    <tr><td>Origen</td><td>Aeropuerto CUN (con selector de terminal: T2, T3 o T4), zona hotelera, hotel, dirección libre</td><td><span class="badge req">Sí</span></td></tr>
+    <tr><td>Terminal del aeropuerto</td><td>Campo que aparece solo si el origen o destino es CUN. Opciones: Terminal 2, Terminal 3, Terminal 4. Crítico para que el conductor espere en el lugar correcto.</td><td><span class="badge req">Si CUN</span></td></tr>
+    <tr><td>Destino</td><td>Lista de zonas principales + campo libre para hotel o dirección específica</td><td><span class="badge req">Sí</span></td></tr>
+    <tr><td>Fecha y hora del vuelo</td><td>Fecha de llegada/salida + hora estimada. Se usa para monitorear el vuelo.</td><td><span class="badge req">Sí</span></td></tr>
+    <tr><td>Número de pasajeros</td><td>Contador −/+. El vehículo se recomienda automáticamente según el número.</td><td><span class="badge req">Sí</span></td></tr>
+    <tr><td>Tipo de vehículo</td><td>Auto-sugerido: Sedan (1–3 pax), Van (4–8), Sprinter (9–16), Autobús (17+). El cliente puede cambiarlo manualmente.</td><td>Auto</td></tr>
+    <tr><td>Número de vuelo</td><td><strong>Recomendado obligatorio.</strong> Permite al sistema monitorear el vuelo en tiempo real. Si hay retraso, el conductor es notificado automáticamente y espera sin costo extra.</td><td><span class="badge req">Reco.</span></td></tr>
+    <tr><td>Aerolínea</td><td>Para cruzar con la terminal correcta (Volaris → T2, Aeromexico → T3, etc.)</td><td><span class="badge opt">Opt.</span></td></tr>
+    <tr><td>Nombre del pasajero principal</td><td>El conductor lleva un letrero con este nombre al salir de aduana. Igual que Suntransfers y Happy Shuttle.</td><td><span class="badge req">Sí</span></td></tr>
+    <tr><td>WhatsApp de contacto</td><td>Para enviar: confirmación, nombre y foto del conductor 30 minutos antes de aterrizar, y actualizaciones de retraso.</td><td><span class="badge req">Sí</span></td></tr>
+    <tr><td>Silla para bebé / niño</td><td>Selector: Sin silla / Silla de bebé (0–18 kg) / Silla de niño booster (15–36 kg). Sujeto a disponibilidad, se confirma al reservar.</td><td><span class="badge opt">Opt.</span></td></tr>
+    <tr><td>Necesidades especiales</td><td>Checkbox: Silla de ruedas / Equipaje oversized (tabla de surf, golf, etc.) / Mascota en transportadora</td><td><span class="badge opt">Opt.</span></td></tr>
+    <tr><td>Código de descuento / aliado</td><td>Mismo sistema que en tours. Genera comisión si es clave de aliado.</td><td><span class="badge opt">Opt.</span></td></tr>
+    <tr><td>Comentarios adicionales</td><td>Campo libre para instrucciones especiales al conductor</td><td><span class="badge opt">Opt.</span></td></tr>
+  </table>
+
+  <div class="callout amber">
+    <strong>3 funciones que deben implementarse (diferenciadores clave del mercado)</strong>
+    <br><br>
+    <strong>1. Monitoreo de vuelo automático:</strong> El sistema consulta la API de FlightAware o FlightRadar24 con el número de vuelo. Si el vuelo se retrasa, el conductor recibe notificación automática y no cobra tiempo de espera al cliente.<br><br>
+    <strong>2. WhatsApp pre-llegada:</strong> 30 minutos antes de aterrizar, el cliente recibe por WhatsApp: nombre del conductor, foto del conductor, y punto exacto de encuentro dentro de la terminal.<br><br>
+    <strong>3. Letrero digital con nombre:</strong> El conductor lleva el nombre del pasajero principal para facilitar el encuentro al salir de aduana. Opcional: enviar al cliente foto del letrero por WhatsApp.
+  </div>
+  <h3>12.2 Tabla de tarifas de referencia (configurable desde el admin)</h3>
+  <table>
+    <tr><th>Ruta</th><th>Compartido/pax</th><th>Sedan (1–3 pax)</th><th>Van (4–8 pax)</th><th>Sprinter (9–16 pax)</th></tr>
+    <tr><td>CUN → Cancún Zona Hotelera</td><td>$12 USD</td><td>$35</td><td>$55</td><td>$90</td></tr>
+    <tr><td>CUN → Puerto Morelos</td><td>$15 USD</td><td>$45</td><td>$65</td><td>$100</td></tr>
+    <tr><td>CUN → Playa del Carmen</td><td>$18 USD</td><td>$65</td><td>$80</td><td>$130</td></tr>
+    <tr><td>CUN → Riviera Maya (entre)</td><td>$20 USD</td><td>$75</td><td>$95</td><td>$145</td></tr>
+    <tr><td>CUN → Tulum</td><td>$25 USD</td><td>$95</td><td>$115</td><td>$170</td></tr>
+    <tr><td colspan="5" style="background:#f5f5f0;font-size:10px;color:#888;">Todas las tarifas se configuran desde el panel admin. El cargo nocturno (22:00–06:00) es configurable. Las tarifas de vuelta son iguales o tienen un descuento configurable.</td></tr>
+  </table>
+  <h3>12.3 Campos del panel admin para configurar tarifas de traslado</h3>
+  <table>
+    <tr><th>Campo</th><th>Descripción</th></tr>
+    <tr><td>Zona de origen / destino</td><td>Pares de rutas configurables</td></tr>
+    <tr><td>Tipo de vehículo y capacidades</td><td>Sedan, Van, Sprinter, Autobús con pax min/max</td></tr>
+    <tr><td>Precio sencillo / redondo</td><td>En USD o MXN</td></tr>
+    <tr><td>Cargo horario nocturno</td><td>% adicional configurable para horarios 22:00–06:00</td></tr>
+    <tr><td>Cargo por parada adicional</td><td>Precio extra por cada parada fuera de ruta directa</td></tr>
+    <tr><td>Cargo por equipaje especial</td><td>Maletas extra grandes, deportivo, equipos</td></tr>
+    <tr><td>Comisión para aliado</td><td>% para traslados (puede ser diferente al de tours)</td></tr>
+    <tr><td>Estatus y vigencia de tarifa</td><td>Activo / Inactivo, fechas de vigencia</td></tr>
+  </table>
+</div>
+
+<div class="section" id="s13">
+  <div class="section-number">Sección 13</div>
+  <h2>Roles y Permisos de Usuario</h2>
+  <div class="roles-grid">
+    <div class="role-card">
+      <div class="role-name" style="color:#7a0000;">👑 Superadmin</div>
+      <ul>
+        <li>Todo sin restricción</li>
+        <li>Configuración global</li>
+        <li>Crear y eliminar admins</li>
+        <li>Acceso a logs del sistema</li>
+        <li>Cambiar % de comisiones</li>
+        <li>Ver costos internos</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <div class="role-name">🧑‍💼 Admin general</div>
+      <ul>
+        <li>Tours y traslados</li>
+        <li>Aliados y comisiones</li>
+        <li>Ventas y reservas</li>
+        <li>Reportes completos</li>
+        <li>Aprobar pagos a aliados</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <div class="role-name" style="color:#004080;">📊 Ventas</div>
+      <ul>
+        <li>Ver reservas y clientes</li>
+        <li>Crear reservas manuales</li>
+        <li>Ver disponibilidad</li>
+        <li>Usar códigos de descuento</li>
+        <li>Sin costos internos</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <div class="role-name" style="color:#005000;">🚌 Operaciones</div>
+      <ul>
+        <li>Reservas confirmadas</li>
+        <li>Lista de pasajeros del día</li>
+        <li>Pickups por zona y hotel</li>
+        <li>Horarios de salida</li>
+        <li>Solo lectura</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <div class="role-name" style="color:#6a4000;">💰 Finanzas</div>
+      <ul>
+        <li>Ventas y pagos</li>
+        <li>Comisiones de aliados</li>
+        <li>Datos bancarios</li>
+        <li>Reportes financieros</li>
+        <li>Aprobar depósitos</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <div class="role-name" style="color:#5a0080;">🎨 Marketing</div>
+      <ul>
+        <li>Editar fotos y textos</li>
+        <li>Crear códigos descuento</li>
+        <li>Gestionar promociones</li>
+        <li>Blog y SEO</li>
+        <li>Sin acceso a pagos</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <div class="role-name" style="color:#0a6640;">🤝 Aliado</div>
+      <ul>
+        <li>Su código y link propio</li>
+        <li>Sus ventas y comisiones</li>
+        <li>Sus aliados referidos</li>
+        <li>Su historial de pagos</li>
+        <li>Material de ventas</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <div class="role-name" style="color:#444;">👤 Cliente</div>
+      <ul>
+        <li>Sus reservas</li>
+        <li>Estado de reserva</li>
+        <li>Descargar vouchers</li>
+        <li>(Opcional – Fase 2)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="s14">
+  <div class="section-number">Sección 14</div>
+  <h2>Reportes y Automatizaciones</h2>
+  <div class="two-col">
+    <div>
+      <h3>14.1 Reportes comerciales</h3>
+      <ul class="spec-list">
+        <li>Ventas por día / semana / mes</li>
+        <li>Ventas por tour y por categoría</li>
+        <li>Ventas por zona y por destino</li>
+        <li>Ventas por aliado y por código</li>
+        <li>Ventas por campaña de marketing</li>
+        <li>Ventas por dispositivo (móvil / PC / tablet)</li>
+        <li>Tours más vendidos del período</li>
+        <li>Ingresos vs. costos vs. margen estimado</li>
+      </ul>
+      <h3>14.2 Reportes de aliados</h3>
+      <ul class="spec-list">
+        <li>Aliados activos vs. inactivos</li>
+        <li>Aliados sin ventas en 30 / 60 / 90 días</li>
+        <li>Mejores aliados por volumen de ventas</li>
+        <li>Referidos por aliado y su rendimiento</li>
+        <li>Aliados N1 que no califican para cobrar el 2% (menos de 1 venta directa en 30 días)</li>
+        <li>Referidos próximos a liberarse (mes 5 de inactividad)</li>
+        <li>Comisiones pendientes de pago por semana</li>
+        <li>Comisiones pagadas por período</li>
+      </ul>
+      <h3>14.3 Reportes operativos</h3>
+      <ul class="spec-list">
+        <li>Reservas por fecha de tour (hoja del día)</li>
+        <li>Lista de pasajeros por tour y horario</li>
+        <li>Pickups por zona y por hotel del día</li>
+        <li>Reservas pendientes de confirmar</li>
+        <li>No-shows del período</li>
+        <li>Cupos disponibles por tour y fecha</li>
+        <li>Proveedores activos por tour</li>
+      </ul>
+    </div>
+    <div>
+      <h3>14.4 Automatizaciones al cliente</h3>
+      <ul class="spec-list">
+        <li><strong>Confirmación de compra</strong> – Email + WhatsApp inmediato tras el pago</li>
+        <li><strong>Voucher PDF</strong> – Adjunto al email de confirmación con código QR de la reserva</li>
+        <li><strong>Recordatorio 24h antes</strong> – Con hora y punto de pickup</li>
+        <li><strong>Info de pickup</strong> – Nombre del chofer y unidad (si aplica)</li>
+        <li><strong>Cambio de horario</strong> – Notificación inmediata si el operador lo modifica</li>
+        <li><strong>Cancelación</strong> – Con política de reembolso aplicable</li>
+        <li><strong>Solicitud de reseña</strong> – 24 horas después del tour</li>
+      </ul>
+      <h3>14.5 Automatizaciones al Aliado</h3>
+      <ul class="spec-list">
+        <li><strong>Nueva venta con tu código</strong> – Notificación inmediata: tour, monto, comisión generada</li>
+        <li><strong>Comisión confirmada</strong> – Al confirmar el pago del cliente</li>
+        <li><strong>Comisión pagada</strong> – Con monto depositado y comprobante</li>
+        <li><strong>Aviso: mes 3 sin ventas</strong> – Alerta preventiva propia</li>
+        <li><strong>Aviso: referido mes 5</strong> – Tu aliado [NOMBRE] lleva 5 meses sin ventas</li>
+        <li><strong>Nueva promoción disponible</strong> – Para compartir con turistas</li>
+        <li><strong>N1 sin calificar para 2%</strong> – Aviso si no tiene venta directa en 30 días</li>
+      </ul>
+      <h3>14.6 Automatizaciones al Admin</h3>
+      <ul class="spec-list">
+        <li><strong>Nueva reserva</strong> – Con detalles del cliente, tour y código usado</li>
+        <li><strong>Pago recibido / Error de pago</strong> – Confirmación de pasarela en tiempo real</li>
+        <li><strong>Reporte semanal de comisiones</strong> – Lunes automático con lista de lo que se paga el viernes</li>
+        <li><strong>Nuevo aliado registrado</strong> – Para revisión, validación de datos bancarios</li>
+        <li><strong>Datos bancarios actualizados</strong> – Requiere re-validación manual antes del próximo pago</li>
+        <li><strong>Lista de referidos próximos a liberarse</strong> – Reporte mensual</li>
+        <li><strong>Reserva sin confirmar +4 horas</strong> – Alerta de seguimiento pendiente</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="s15">
+  <div class="section-number">Sección 15</div>
+  <h2>Arquitectura Técnica e Integraciones</h2>
+  <table>
+    <tr><th>Componente</th><th>Recomendación principal</th><th>Alternativas</th></tr>
+    <tr><td><strong>Frontend público (web)</strong></td><td>Next.js (React) – SSR para SEO, PWA nativo, carga rápida</td><td>Nuxt.js, Astro</td></tr>
+    <tr><td><strong>Panel admin y aliados</strong></td><td>React con Ant Design Pro o MUI</td><td>Vue.js + Vuetify</td></tr>
+    <tr><td><strong>Backend / API</strong></td><td>Node.js con Express o Fastify</td><td>Laravel (PHP), Django</td></tr>
+    <tr><td><strong>Base de datos</strong></td><td>PostgreSQL (relacional, ideal para ventas y comisiones)</td><td>MySQL</td></tr>
+    <tr><td><strong>Almacenamiento de medios</strong></td><td>Cloudflare R2 o AWS S3 (fotos y videos de tours)</td><td>DigitalOcean Spaces</td></tr>
+    <tr><td><strong>Pasarela de pago internacional</strong></td><td>Stripe + PayPal (tarjetas internacionales, Apple Pay, Google Pay)</td><td>Checkout.com</td></tr>
+    <tr><td><strong>Pasarela de pago nacional</strong></td><td>Conekta o Clip (MXN, OXXO, SPEI, tarjetas mexicanas)</td><td>Mercado Pago</td></tr>
+    <tr><td><strong>Emails transaccionales</strong></td><td>SendGrid o Resend (vouchers, confirmaciones, recordatorios)</td><td>Mailgun, Postmark</td></tr>
+    <tr><td><strong>WhatsApp automático</strong></td><td>Twilio WhatsApp API o 360dialog</td><td>Meta Business API directa</td></tr>
+    <tr><td><strong>Generador de QR</strong></td><td>Librería qrcode.js en backend → PNG descargable</td><td>API externa</td></tr>
+    <tr><td><strong>Hosting</strong></td><td>Railway o Render (Node.js) + Vercel (Next.js frontend)</td><td>DigitalOcean, AWS</td></tr>
+    <tr><td><strong>CDN</strong></td><td>Cloudflare (mejora velocidad en México y zonas turísticas, plan gratuito)</td><td>—</td></tr>
+  </table>
+  <h3>15.1 Integraciones de marketing obligatorias</h3>
+  <ul class="spec-list">
+    <li><strong>Google Analytics 4</strong> – Analítica de tráfico, conversiones y comportamiento del usuario</li>
+    <li><strong>Meta Pixel (Facebook / Instagram)</strong> – Retargeting y medición de campañas publicitarias</li>
+    <li><strong>Google Tag Manager</strong> – Gestión de todos los píxeles desde un solo lugar sin tocar código</li>
+    <li><strong>Google Maps API</strong> – Mapa de puntos de salida, pickups y puntos de encuentro</li>
+    <li><strong>WhatsApp Business</strong> – Botón flotante con mensaje prellenado contextual por página</li>
+    <li><strong>Exportación a Excel</strong> – Para reportes de ventas, comisiones y transferencias bancarias</li>
+    <li><strong>Webhooks</strong> – Para futuras conexiones con CRM, OTAs u otros sistemas externos</li>
+  </ul>
+  <h3>15.2 Seguridad y control obligatorio</h3>
+  <ul class="spec-list">
+    <li>Historial de cambios en tours y precios: quién cambió qué, cuándo y cuánto era antes</li>
+    <li>Bloqueo de edición de ventas ya pagadas. Solo notas de ajuste con motivo obligatorio.</li>
+    <li>Validación de formato de CLABE (18 dígitos, verificación de dígito de control)</li>
+    <li>Autenticación con 2FA para Superadmin y Finanzas</li>
+    <li>Respaldo automático diario de la base de datos</li>
+    <li>Roles y permisos granulares por sección y por acción (ver / editar / eliminar)</li>
+    <li>La CLABE completa solo es visible para Finanzas y Superadmin. Los demás ven solo los últimos 4 dígitos.</li>
+    <li>Log de accesos al panel: usuario, IP, fecha, hora y sección visitada</li>
+    <li>Recuperación de contraseña segura por email verificado</li>
+  </ul>
+</div>
+
+<div class="section" id="s16">
+  <div class="section-number">Sección 16</div>
+  <h2>Fases de Desarrollo</h2>
+  <div class="highlight-box">
+    <h4>Estrategia de lanzamiento por fases</h4>
+    <p>El proyecto se divide en fases para comenzar a generar ventas lo antes posible. La Fase 1 es el MVP con el que ya se puede operar comercialmente. Cada fase agrega valor sin requerir rehacer lo anterior. El desarrollador debe diseñar la arquitectura desde la Fase 1 pensando en todas las fases siguientes.</p>
+  </div>
+  <div class="phase-box">
+    <div class="phase-header" style="background:#0a3d2e;">Fase 1 – MVP de ventas (prioridad máxima)</div>
+    <div class="phase-body">
+      <div class="three-col">
+        <div>
+          <strong style="font-size:11px;display:block;margin-bottom:5px;">🌐 Sitio web</strong>
+          <ul><li>Home mobile-first completo</li><li>Listado de tours con filtros</li><li>Página individual de tour</li><li>Código de descuento visible</li><li>Checkout y pago en línea</li><li>Confirmación Email + WhatsApp</li><li>Botón WhatsApp flotante</li></ul>
+        </div>
+        <div>
+          <strong style="font-size:11px;display:block;margin-bottom:5px;">⚙️ Panel admin</strong>
+          <ul><li>Alta de tours (bloques A–I)</li><li>Gestión de reservas del día</li><li>Códigos de descuento básicos</li><li>Reporte de ventas básico</li><li>Alta manual de aliados</li><li>Asignación de clave y link</li></ul>
+        </div>
+        <div>
+          <strong style="font-size:11px;display:block;margin-bottom:5px;">🤝 Aliados básico</strong>
+          <ul><li>Código y link del aliado</li><li>Comisión directa (10%)</li><li>Panel básico del aliado</li><li>Reporte semanal de comisiones</li><li>Pago semanal por el admin</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phase-box">
+    <div class="phase-header" style="background:#1a6aa0;">Fase 2 – Red de referidos y traslados</div>
+    <div class="phase-body">
+      <div class="three-col">
+        <div>
+          <strong style="font-size:11px;display:block;margin-bottom:5px;">🔗 Red multinivel</strong>
+          <ul><li>Aliado N1 invita a N2</li><li>Comisión residual 2% al N1</li><li>Activación obligatoria N1 (1 venta/30 días)</li><li>Reglas de inactividad auto (6 meses)</li><li>Alertas automáticas mes 3 y 5</li></ul>
+        </div>
+        <div>
+          <strong style="font-size:11px;display:block;margin-bottom:5px;">🚐 Traslados</strong>
+          <ul><li>Cotizador completo</li><li>Tabla de tarifas por zona</li><li>Tipo de vehículo auto-seleccionado</li><li>Reservas de traslados</li><li>Comisión por traslado</li></ul>
+        </div>
+        <div>
+          <strong style="font-size:11px;display:block;margin-bottom:5px;">✨ Mejoras UX</strong>
+          <ul><li>QR personalizado descargable</li><li>Materiales de ventas del aliado</li><li>Reseñas verificadas de clientes</li><li>Disponibilidad en tiempo real</li><li>Bloqueo de autocompra</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phase-box">
+    <div class="phase-header" style="background:#6a3080;">Fase 3 – Optimización y reportes avanzados</div>
+    <div class="phase-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;">
+        <ul><li>Dashboard con gráficas y KPIs</li><li>Exportaciones avanzadas a Excel</li><li>Blog / SEO / artículos de destinos</li></ul>
+        <ul><li>Panel de cliente (Mis reservas)</li><li>CRM básico integrado</li><li>Campañas de marketing y cupones</li></ul>
+        <ul><li>PWA instalable en teléfono</li><li>Automatizaciones avanzadas</li><li>Reportes de referidos próximos a liberar</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="phase-box">
+    <div class="phase-header" style="background:#444;">Fase 4 – Escalabilidad e integraciones externas</div>
+    <div class="phase-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;">
+        <ul><li>Conexión con Viator y GetYourGuide</li><li>Channel manager para disponibilidad</li></ul>
+        <ul><li>Multi-operador (modelo SaaS)</li><li>Inteligencia de negocio / BI</li></ul>
+        <ul><li>App nativa iOS / Android</li><li>Predicción de demanda</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:18px;">
+    <strong>Nota final para el desarrollador</strong>
+    La plataforma debe construirse para que el equipo operativo controle el día a día sin depender del programador. El éxito no está en que la página se vea bonita, sino en que sea rápida en móvil, que el proceso de compra sea sencillo para un turista extranjero, que el sistema de aliados sea transparente y auditable, y que el operador tenga control total. <strong>Cada venta debe tener trazabilidad completa: cliente → tour → monto → código → aliado → comisión → estado de pago → comprobante.</strong> La red de aliados tiene máximo dos niveles para mantener el sistema simple, claro y libre de confusiones.
+  </div>
+</div>
+
+<div class="section" id="s17">
+  <div class="section-number">Sección 17</div>
+  <h2>Criterios de Aceptación</h2>
+  <p>El sistema se considera entregado correctamente cuando cumple todos los puntos siguientes. El desarrollador debe verificar cada uno antes de considerar cada fase como terminada.</p>
+  <table>
+    <tr><th>#</th><th>Criterio</th><th>Fase</th></tr>
+    <tr><td>1</td><td>La web carga en menos de 3 segundos en móvil con conexión 4G. Se ve y funciona perfectamente en iOS Safari y Chrome Android (últimas 2 versiones).</td><td><span class="badge p1">Fase 1</span></td></tr>
+    <tr><td>2</td><td>Cualquier persona del equipo puede dar de alta un tour completo (imágenes, precios, frecuencia, descripción) en menos de 15 minutos sin ayuda del desarrollador.</td><td><span class="badge p1">Fase 1</span></td></tr>
+    <tr><td>3</td><td>El campo de código de descuento es visible sin buscar en: Home, página del tour y checkout. No está oculto detrás de un acordeón o menú.</td><td><span class="badge p1">Fase 1</span></td></tr>
+    <tr><td>4</td><td>Al ingresar el código de un aliado en checkout, el sistema muestra el nombre del aliado y confirma que recibirá comisión. La comisión se calcula y registra correctamente (10% + 2% si aplica N2).</td><td><span class="badge p1">Fase 1</span></td></tr>
+    <tr><td>5</td><td>El admin puede dar de alta un aliado, asignarle código y enviarle el link a su panel en menos de 5 minutos.</td><td><span class="badge p1">Fase 1</span></td></tr>
+    <tr><td>6</td><td>Un aliado puede acceder a su panel con código + teléfono (sin contraseña), ver su código de forma prominente, copiarlo con un botón, ver su saldo y ver el detalle de cada comisión.</td><td><span class="badge p1">Fase 1</span></td></tr>
+    <tr><td>7</td><td>Los pagos semanales (manuales o automáticos) generan un historial visible para el aliado con fecha, monto, banco y referencia. Sin "cajas negras" en los pagos.</td><td><span class="badge p1">Fase 1</span></td></tr>
+    <tr><td>8</td><td>Un aliado de Nivel 1 puede agregar personas a su red desde su propio panel (o el admin puede hacerlo). El sistema registra la relación N1→N2 correctamente.</td><td><span class="badge p2">Fase 2</span></td></tr>
+    <tr><td>9</td><td>La regla de inactividad de 6 meses se ejecuta automáticamente. El aliado N1 recibe aviso en el mes 3 y mes 5. En el mes 6 el N2 se desvincula sin intervención manual.</td><td><span class="badge p2">Fase 2</span></td></tr>
+    <tr><td>10</td><td>La regla de activación del N1 (mínimo 1 venta directa en 30 días) bloquea automáticamente el cobro del 2% residual si no se cumple.</td><td><span class="badge p2">Fase 2</span></td></tr>
+    <tr><td>11</td><td>El cotizador de traslados muestra precio instantáneo al seleccionar origen, destino y número de pasajeros, y permite reservar en el mismo flujo.</td><td><span class="badge p2">Fase 2</span></td></tr>
+    <tr><td>12</td><td>No hay bugs críticos en los flujos de compra, cálculo de comisiones ni pagos. Los errores de pago generan alerta inmediata al admin.</td><td><span class="badge p1">Todas</span></td></tr>
+  </table>
+</div>
+
+
+<div class="section" id="s18">
+  <div class="section-number">Sección 18</div>
+  <h2>🔥 Módulo Last Minute – Ofertas de Última Hora</h2>
+
+  <p>Los tours tienen espacios que quedan vacíos el día anterior. Este módulo permite venderlos a precio reducido entre las 6:00 y 8:00 PM, generando ingreso extra sin esfuerzo adicional de ventas.</p>
+
+  <div class="three-col" style="margin:14px 0;">
+    <div class="callout" style="margin:0;"><strong>Para el cliente</strong>Se anota en los tours que le interesan. A las 6 PM recibe aviso por WhatsApp si hay espacio. Tiene hasta las 8 PM para pagar.</div>
+    <div class="callout amber" style="margin:0;"><strong>Para el admin</strong>Marca tours con espacios disponibles antes de las 6 PM y activa el precio last minute desde el panel. El sistema hace el resto.</div>
+    <div class="callout blue" style="margin:0;"><strong>Para el aliado</strong>Si el cliente usa su código al reservar last minute, la comisión aplica igual sobre el precio reducido.</div>
+  </div>
+
+  <h3>18.1 Flujo completo del cliente</h3>
+  <div class="ascii-box">FLUJO LAST MINUTE
+
+ 1. Cliente ve botón fijo "🔥 Ofertas Last Minute" en cualquier página
+ 2. Toca el botón → Página de Last Minute con tours disponibles para mañana
+    - Si hay tours activos: ve la lista con precio especial y botón "Me interesa"
+    - Si no hay tours aún: ve mensaje "Avísame cuando haya ofertas"
+ 3. Toca "Me interesa" en un tour → Abre WhatsApp con mensaje prellenado:
+    "Hola, me interesa el tour [NOMBRE DEL TOUR] para mañana
+     si hay espacio de última hora. 🙋"
+ 4. WhatsApp responde automáticamente:
+    "¡Hola! Anotamos tu interés en [NOMBRE DEL TOUR].
+     Si hay espacio disponible, te avisamos HOY antes de las 6 PM.
+     El precio especial last minute solo es válido de 6:00 a 8:00 PM.
+     Después de ese horario el espacio se libera. 🌴"
+ 5. A las 6 PM → Admin activa los tours last minute en el panel
+    → Sistema envía WhatsApp masivo a todos los interesados en ese tour
+    → Mensaje incluye precio, link de pago directo y hora límite (8 PM)
+ 6. Cliente paga antes de las 8 PM → Reserva confirmada automáticamente
+ 7. Si no paga antes de las 8 PM → Espacio se libera, comisión no aplica</div>
+
+  <h3>18.2 Botón fijo en la app (implementación)</h3>
+  <div class="callout">
+    <strong>Especificación técnica del botón flotante</strong>
+    Posición: esquina inferior izquierda, fijo en todas las páginas (igual que el botón de WhatsApp que va en la derecha).<br><br>
+    Diseño: fondo rojo o naranja vibrante, ícono de fuego 🔥, texto "Last Minute". En móvil solo el ícono + "Last Minute" en texto pequeño. Debe parpadear o tener una animación sutil cuando hay ofertas activas para ese día.<br><br>
+    Comportamiento:<br>
+    • Si hay tours last minute activos → lleva a la página de ofertas del día<br>
+    • Si no hay ofertas activas → lleva a página con opción "Avísame mañana"<br>
+    • El contador de interesados puede mostrarse como badge: "🔥 3 tours hoy"
+  </div>
+
+  <h3>18.3 Página de Last Minute</h3>
+  <table>
+    <tr><th>Elemento</th><th>Descripción</th></tr>
+    <tr><td>Encabezado</td><td>"🔥 Ofertas Last Minute – Solo de 6 a 8 PM" con contador regresivo si ya son las 6 PM</td></tr>
+    <tr><td>Tarjetas de tour</td><td>Igual que las normales pero con precio tachado y precio last minute en rojo. Badge "Solo hoy" y hora límite visible.</td></tr>
+    <tr><td>Botón por tour</td><td>"Me interesa" → abre WhatsApp con mensaje prellenado del tour específico</td></tr>
+    <tr><td>Sin tours activos</td><td>Mensaje: "Hoy no hay ofertas last minute. ¿Quieres que te avisemos mañana si hay?" + botón WhatsApp genérico</td></tr>
+    <tr><td>Contador de interesados</td><td>Opcional: "12 personas interesadas" genera urgencia sin comprometer disponibilidad</td></tr>
+  </table>
+
+  <h3>18.4 Panel admin – Gestión de Last Minute</h3>
+  <table>
+    <tr><th>Campo / Función</th><th>Descripción</th></tr>
+    <tr><td>Activar tour como Last Minute</td><td>Checkbox en cada tour: "Disponible como Last Minute mañana". Se activa manualmente cada día antes de las 6 PM.</td></tr>
+    <tr><td>Precio Last Minute</td><td>Campo de precio especial reducido. El sistema muestra automáticamente el precio original tachado y el nuevo precio.</td></tr>
+    <tr><td>Espacios disponibles</td><td>Número de lugares que se ofrecen como last minute (puede ser diferente al cupo total del tour).</td></tr>
+    <tr><td>Hora de activación</td><td>Default 6:00 PM. Configurable. Al activar, el sistema envía WhatsApp a todos los interesados en ese tour.</td></tr>
+    <tr><td>Hora de cierre</td><td>Default 8:00 PM. Pasada esta hora, el tour se desactiva automáticamente del módulo last minute.</td></tr>
+    <tr><td>Lista de interesados</td><td>El admin ve cuántas personas se anotaron en cada tour (vía WhatsApp) para saber cuánto espacio ofrecer.</td></tr>
+    <tr><td>Enviar aviso masivo</td><td>Botón "Enviar oferta ahora" que dispara el WhatsApp a todos los interesados del tour seleccionado.</td></tr>
+  </table>
+
+  <h3>18.5 Flujo completo de WhatsApp Last Minute</h3>
+
+  <p style="font-size:12px;color:#555;margin-bottom:12px;">El siguiente flujo muestra los 4 momentos clave de la conversación de WhatsApp, desde que el cliente toca "Me interesa" hasta que recibe su horario de pickup la noche antes del tour.</p>
+
+  <div class="wireframe-container">
+    <div class="wireframe-label">📱 Flujo de WhatsApp Last Minute – 4 pantallas</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+
+      <!-- PANTALLA 1 -->
+      <div>
+        <div style="font-size:9px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px;text-align:center;">1. Cliente toca "Me interesa"</div>
+        <div style="background:#e8e8e8;border-radius:14px;overflow:hidden;border:1.5px solid #ccc;">
+          <div style="height:10px;background:#222;display:flex;align-items:center;justify-content:center;"><div style="width:28px;height:4px;background:#444;border-radius:2px;"></div></div>
+          <div style="background:#075E54;padding:6px 8px;display:flex;align-items:center;gap:5px;">
+            <div style="width:22px;height:22px;border-radius:50%;background:#128C7E;display:flex;align-items:center;justify-content:center;font-size:9px;color:white;font-weight:500;">LT</div>
+            <div><div style="font-size:9px;font-weight:500;color:white;">LastMinuteTours</div><div style="font-size:7px;color:rgba(255,255,255,0.7);">en linea</div></div>
+          </div>
+          <div style="background:#ECE5DD;padding:8px 6px;min-height:200px;">
+            <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+              <div style="background:#DCF8C6;border-radius:8px 0 8px 8px;padding:5px 8px;max-width:160px;">
+                <div style="font-size:8px;color:#1a1a1a;line-height:1.5;">Hola, me interesa el tour</div>
+                <div style="font-size:9px;font-weight:500;color:#075E54;margin:2px 0;">Chichen Itza + Cenote</div>
+                <div style="font-size:8px;color:#1a1a1a;">para manana si hay espacio de ultima hora.</div>
+                <div style="font-size:7px;color:#888;text-align:right;margin-top:2px;">6:45 PM ✓✓</div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-start;">
+              <div style="background:white;border-radius:0 8px 8px 8px;padding:5px 8px;max-width:170px;">
+                <div style="font-size:8px;color:#1a1a1a;line-height:1.6;">Hola! Anotamos tu interes. Si hay espacio te avisamos HOY antes de las 6 PM.<br><br>Mientras tanto, dinos: tienes interes en algun otro tour de nuestra lista?</div>
+                <div style="font-size:7px;color:#888;text-align:right;margin-top:2px;">6:45 PM</div>
+              </div>
+            </div>
+          </div>
+          <div style="background:#f0f0f0;padding:4px 6px;display:flex;gap:4px;align-items:center;">
+            <div style="flex:1;background:white;border-radius:14px;padding:4px 8px;font-size:8px;color:#aaa;">Escribe un mensaje...</div>
+            <div style="width:22px;height:22px;background:#075E54;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;">➤</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANTALLA 2 -->
+      <div>
+        <div style="font-size:9px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px;text-align:center;">2. Bot muestra lista de tours</div>
+        <div style="background:#e8e8e8;border-radius:14px;overflow:hidden;border:1.5px solid #ccc;">
+          <div style="height:10px;background:#222;display:flex;align-items:center;justify-content:center;"><div style="width:28px;height:4px;background:#444;border-radius:2px;"></div></div>
+          <div style="background:#075E54;padding:6px 8px;display:flex;align-items:center;gap:5px;">
+            <div style="width:22px;height:22px;border-radius:50%;background:#128C7E;display:flex;align-items:center;justify-content:center;font-size:9px;color:white;font-weight:500;">LT</div>
+            <div><div style="font-size:9px;font-weight:500;color:white;">LastMinuteTours</div><div style="font-size:7px;color:rgba(255,255,255,0.7);">en linea</div></div>
+          </div>
+          <div style="background:#ECE5DD;padding:8px 6px;min-height:200px;">
+            <div style="display:flex;justify-content:flex-start;margin-bottom:6px;">
+              <div style="background:white;border-radius:0 8px 8px 8px;padding:5px 8px;max-width:175px;">
+                <div style="font-size:8px;color:#1a1a1a;margin-bottom:5px;">Para manana tenemos disponibles. Responde con el numero de tu interes:</div>
+                <div style="background:#f9f9f9;border-radius:5px;padding:4px 6px;margin-bottom:2px;display:flex;gap:4px;align-items:center;">
+                  <div style="width:14px;height:14px;background:#E24B4A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:500;color:white;flex-shrink:0;">1</div>
+                  <div style="font-size:8px;line-height:1.4;">Chichen Itza + Cenote<br><span style="color:#075E54;font-weight:500;">$45</span> <span style="color:#aaa;text-decoration:line-through;">$85</span></div>
+                </div>
+                <div style="background:#f9f9f9;border-radius:5px;padding:4px 6px;margin-bottom:2px;display:flex;gap:4px;align-items:center;">
+                  <div style="width:14px;height:14px;background:#E24B4A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:500;color:white;flex-shrink:0;">2</div>
+                  <div style="font-size:8px;line-height:1.4;">Tulum + Cenote + Playa<br><span style="color:#075E54;font-weight:500;">$38</span> <span style="color:#aaa;text-decoration:line-through;">$70</span></div>
+                </div>
+                <div style="background:#f9f9f9;border-radius:5px;padding:4px 6px;margin-bottom:2px;display:flex;gap:4px;align-items:center;">
+                  <div style="width:14px;height:14px;background:#E24B4A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:500;color:white;flex-shrink:0;">3</div>
+                  <div style="font-size:8px;line-height:1.4;">Isla Mujeres Catamaran<br><span style="color:#075E54;font-weight:500;">$55</span> <span style="color:#aaa;text-decoration:line-through;">$85</span></div>
+                </div>
+                <div style="background:#f9f9f9;border-radius:5px;padding:4px 6px;margin-bottom:5px;display:flex;gap:4px;align-items:center;">
+                  <div style="width:14px;height:14px;background:#E24B4A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:500;color:white;flex-shrink:0;">4</div>
+                  <div style="font-size:8px;line-height:1.4;">Cenotes + ATV Aventura<br><span style="color:#075E54;font-weight:500;">$42</span> <span style="color:#aaa;text-decoration:line-through;">$65</span></div>
+                </div>
+                <div style="font-size:7px;color:#555;">Ej: responde "1 y 3" o "todos"</div>
+                <div style="font-size:7px;color:#888;text-align:right;margin-top:2px;">6:46 PM</div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <div style="background:#DCF8C6;border-radius:8px 0 8px 8px;padding:5px 8px;max-width:120px;">
+                <div style="font-size:9px;color:#1a1a1a;">Me interesan el 1 y el 3</div>
+                <div style="font-size:7px;color:#888;text-align:right;margin-top:2px;">6:47 PM ✓✓</div>
+              </div>
+            </div>
+          </div>
+          <div style="background:#f0f0f0;padding:4px 6px;display:flex;gap:4px;align-items:center;">
+            <div style="flex:1;background:white;border-radius:14px;padding:4px 8px;font-size:8px;color:#aaa;">Escribe un mensaje...</div>
+            <div style="width:22px;height:22px;background:#075E54;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;">➤</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANTALLA 3 -->
+      <div>
+        <div style="font-size:9px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px;text-align:center;">3. Aviso a las 6 PM con precio y link</div>
+        <div style="background:#e8e8e8;border-radius:14px;overflow:hidden;border:1.5px solid #ccc;">
+          <div style="height:10px;background:#222;display:flex;align-items:center;justify-content:center;"><div style="width:28px;height:4px;background:#444;border-radius:2px;"></div></div>
+          <div style="background:#075E54;padding:6px 8px;display:flex;align-items:center;gap:5px;">
+            <div style="width:22px;height:22px;border-radius:50%;background:#128C7E;display:flex;align-items:center;justify-content:center;font-size:9px;color:white;font-weight:500;">LT</div>
+            <div><div style="font-size:9px;font-weight:500;color:white;">LastMinuteTours</div><div style="font-size:7px;color:rgba(255,255,255,0.7);">en linea</div></div>
+          </div>
+          <div style="background:#ECE5DD;padding:8px 6px;min-height:200px;">
+            <div style="text-align:center;margin:0 0 6px;"><span style="background:#ccc;color:#555;font-size:7px;padding:2px 8px;border-radius:6px;">HOY A LAS 6:02 PM</span></div>
+            <div style="display:flex;justify-content:flex-start;">
+              <div style="background:white;border-radius:0 8px 8px 8px;padding:5px 8px;max-width:175px;">
+                <div style="background:#E24B4A;border-radius:4px;padding:3px 6px;margin-bottom:5px;">
+                  <div style="font-size:8px;font-weight:500;color:white;">HAY ESPACIO LAST MINUTE</div>
+                </div>
+                <div style="font-size:9px;font-weight:500;color:#1a1a1a;margin-bottom:3px;">Chichen Itza + Cenote</div>
+                <div style="font-size:8px;color:#1a1a1a;margin-bottom:3px;">Quedan <span style="font-weight:500;color:#E24B4A;">3 lugares</span> para manana.</div>
+                <div style="font-size:12px;font-weight:500;color:#075E54;">$45 USD</div>
+                <div style="font-size:8px;color:#aaa;text-decoration:line-through;margin-bottom:5px;">Precio normal: $85</div>
+                <div style="background:#25d366;border-radius:6px;padding:5px 7px;text-align:center;margin-bottom:4px;">
+                  <div style="font-size:8px;font-weight:500;color:white;">Reservar ahora</div>
+                  <div style="font-size:7px;color:rgba(255,255,255,0.85);">tours.mx/lm/CH45</div>
+                </div>
+                <div style="font-size:7px;color:#E24B4A;text-align:center;">Valido solo hasta las 8:00 PM</div>
+                <div style="font-size:7px;color:#888;text-align:right;margin-top:3px;">6:02 PM</div>
+              </div>
+            </div>
+          </div>
+          <div style="background:#f0f0f0;padding:4px 6px;display:flex;gap:4px;align-items:center;">
+            <div style="flex:1;background:white;border-radius:14px;padding:4px 8px;font-size:8px;color:#aaa;">Escribe un mensaje...</div>
+            <div style="width:22px;height:22px;background:#075E54;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;">➤</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANTALLA 4 -->
+      <div>
+        <div style="font-size:9px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px;text-align:center;">4. Reserva confirmada + horario pickup</div>
+        <div style="background:#e8e8e8;border-radius:14px;overflow:hidden;border:1.5px solid #ccc;">
+          <div style="height:10px;background:#222;display:flex;align-items:center;justify-content:center;"><div style="width:28px;height:4px;background:#444;border-radius:2px;"></div></div>
+          <div style="background:#075E54;padding:6px 8px;display:flex;align-items:center;gap:5px;">
+            <div style="width:22px;height:22px;border-radius:50%;background:#128C7E;display:flex;align-items:center;justify-content:center;font-size:9px;color:white;font-weight:500;">LT</div>
+            <div><div style="font-size:9px;font-weight:500;color:white;">LastMinuteTours</div><div style="font-size:7px;color:rgba(255,255,255,0.7);">en linea</div></div>
+          </div>
+          <div style="background:#ECE5DD;padding:8px 6px;min-height:200px;">
+            <div style="display:flex;justify-content:flex-end;margin-bottom:6px;">
+              <div style="background:#DCF8C6;border-radius:8px 0 8px 8px;padding:5px 8px;max-width:120px;">
+                <div style="font-size:8px;color:#1a1a1a;">Ya reserve! Gracias</div>
+                <div style="font-size:7px;color:#888;text-align:right;margin-top:2px;">6:15 PM ✓✓</div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-start;margin-bottom:6px;">
+              <div style="background:white;border-radius:0 8px 8px 8px;padding:5px 8px;max-width:175px;">
+                <div style="font-size:9px;color:#1a1a1a;line-height:1.6;">Tu reserva esta confirmada:</div>
+                <div style="background:#f0fdf4;border-radius:5px;padding:5px 7px;margin:4px 0;">
+                  <div style="font-size:9px;font-weight:500;color:#075E54;">Chichen Itza + Cenote</div>
+                  <div style="font-size:8px;color:#555;margin-top:1px;">Manana · Salida 8:00 AM<br>Pagado: $45 USD</div>
+                </div>
+                <div style="font-size:8px;color:#1a1a1a;line-height:1.6;">Voucher enviado a tu correo. Esta noche te mandamos el horario exacto de pickup.</div>
+                <div style="font-size:7px;color:#888;text-align:right;margin-top:2px;">6:15 PM</div>
+              </div>
+            </div>
+            <div style="text-align:center;margin:4px 0;"><span style="background:#ccc;color:#555;font-size:7px;padding:2px 8px;border-radius:6px;">HOY A LAS 9:00 PM</span></div>
+            <div style="display:flex;justify-content:flex-start;">
+              <div style="background:white;border-radius:0 8px 8px 8px;padding:5px 8px;max-width:175px;">
+                <div style="font-size:8px;color:#1a1a1a;line-height:1.6;">Tu pickup es manana a las <span style="font-weight:500;color:#075E54;">7:30 AM</span> en el lobby de tu hotel. El camion lleva letrero de LastMinuteTours. Que disfrutes el tour!</div>
+                <div style="font-size:7px;color:#888;text-align:right;margin-top:2px;">9:00 PM</div>
+              </div>
+            </div>
+          </div>
+          <div style="background:#f0f0f0;padding:4px 6px;display:flex;gap:4px;align-items:center;">
+            <div style="flex:1;background:white;border-radius:14px;padding:4px 8px;font-size:8px;color:#aaa;">Escribe un mensaje...</div>
+            <div style="width:22px;height:22px;background:#075E54;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;">➤</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <h3>18.5 Mensajes de WhatsApp (textos exactos para configurar)</h3>
+  <div class="callout blue">
+    <strong>Mensaje automático de respuesta cuando el cliente se anota (configurar en WhatsApp Business)</strong><br><br>
+    <em>"¡Hola! ✅ Anotamos tu interés en el tour que mencionas.<br>
+    Si hay espacio disponible para mañana, te avisamos HOY antes de las 6:00 PM con el precio especial last minute.<br><br>
+    ⏰ El precio last minute solo es válido de 6:00 a 8:00 PM.<br>
+    Después de ese horario el espacio se libera automáticamente.<br><br>
+    ¡Estamos pendientes para avisarte! 🌴"</em>
+  </div>
+  <div class="callout amber" style="margin-top:10px;">
+    <strong>Mensaje que envía el admin a las 6 PM cuando hay espacio (plantilla)</strong><br><br>
+    <em>"🔥 ¡LAST MINUTE! Hay [X] espacios disponibles para mañana en:<br>
+    📍 [NOMBRE DEL TOUR]<br>
+    💰 Precio especial: $[PRECIO] USD (normal $[PRECIO NORMAL])<br>
+    ⏰ Válido solo hasta las 8:00 PM de hoy<br><br>
+    👉 Reserva aquí: [LINK DE PAGO DIRECTO]<br><br>
+    ¡Primero en pagar, primero en confirmar! 🙌"</em>
+  </div>
+
+  <h3>18.6 Reglas de negocio</h3>
+  <ul class="spec-list">
+    <li>El precio last minute lo define el admin libremente. No hay regla automática de descuento mínimo.</li>
+    <li>El pago debe completarse antes de las 8 PM. Si no se paga, la reserva no se confirma y el espacio queda libre.</li>
+    <li>Si el cliente usa código de aliado al pagar, la comisión aplica normalmente sobre el precio last minute.</li>
+    <li>El admin puede desactivar manualmente un tour last minute en cualquier momento si ya se llenó.</li>
+    <li>Los tours last minute no afectan el inventario regular. Son espacios adicionales declarados por el admin.</li>
+    <li>El historial de interesados se guarda para que el admin pueda ver qué tours generan más demanda last minute.</li>
+  </ul>
+</div>
+
+
+<div class="section" id="s19">
+  <div class="section-number">Sección 19</div>
+  <h2>🤖 Posicionamiento en Inteligencia Artificial (AEO)</h2>
+
+  <p>Cuando un turista le pregunta a ChatGPT, Google Gemini, Claude, Perplexity o cualquier IA: <em>"¿Qué tours me recomiendan en Cancún?"</em> o <em>"¿Cuál es la mejor empresa de traslados en Playa del Carmen?"</em>, el objetivo es que la respuesta incluya a esta plataforma. Esta disciplina se llama <strong>AEO (Answer Engine Optimization)</strong> y es el equivalente del SEO para los motores de inteligencia artificial.</p>
+
+  <div class="callout amber">
+    <strong>¿Por qué es urgente empezar ahora?</strong>
+    Las IAs aprenden de lo que existe en internet. Si la plataforma construye autoridad digital desde el inicio, estará posicionada cuando los modelos de IA se actualicen. Las empresas que empiecen tarde tendrán que competir contra una ventaja ya consolidada. El turismo es uno de los sectores donde las IAs ya están siendo consultadas masivamente como primer paso de planeación de viajes.
+  </div>
+
+  <h3>19.1 Cómo funcionan las IAs para recomendar</h3>
+  <p>Las IAs como ChatGPT y Gemini generan recomendaciones basándose en tres fuentes principales:</p>
+  <table>
+    <tr><th>Fuente</th><th>Cómo aprovecharlo</th></tr>
+    <tr><td><strong>1. Contenido indexado en internet</strong></td><td>Todo lo que se publica en el sitio web, blog, redes sociales y medios externos. Si existe mucho contenido de calidad sobre la marca, la IA lo incorpora a sus respuestas.</td></tr>
+    <tr><td><strong>2. Reseñas y menciones externas</strong></td><td>Google Reviews, TripAdvisor, Viator, GetYourGuide, Yelp, blogs de viajeros. Cuantas más reseñas positivas y menciones del nombre de la empresa, más confianza genera en las IAs.</td></tr>
+    <tr><td><strong>3. Datos estructurados (Schema)</strong></td><td>Código técnico en el sitio que le dice explícitamente a los motores de búsqueda e IAs: "somos una empresa de tours en Cancún, con X reseñas, calificación Y, operamos en estas zonas". Las IAs confían más en sitios que tienen estos datos estructurados.</td></tr>
+  </table>
+
+  <h3>19.2 Estrategia completa de posicionamiento en IA</h3>
+
+  <div class="highlight-box">
+    <h4>Pilar 1 – Autoridad de contenido (el más importante)</h4>
+    <p>Las IAs recomiendan lo que perciben como la fuente más confiable y completa sobre un tema. El objetivo es que el sitio web sea LA referencia de tours en la Riviera Maya en internet.</p>
+  </div>
+
+  <ul class="spec-list">
+    <li><strong>Blog de destinos con artículos de alta calidad:</strong> Publicar al menos 2 artículos por semana sobre temas como "Cuánto cuesta visitar Chichén Itzá", "Cuál es el mejor cenote cerca de Playa del Carmen", "Qué hacer en Tulum en 3 días". Estos artículos deben responder exactamente las preguntas que la gente le hace a las IAs.</li>
+    <li><strong>Formato de preguntas y respuestas (FAQ):</strong> En cada página de tour incluir una sección FAQ con las preguntas exactas que la gente escribe en Google y en las IAs. Las IAs priorizan el contenido en formato pregunta-respuesta porque es la estructura que usan para responder.</li>
+    <li><strong>Guías completas descargables:</strong> "Guía completa de tours en Cancún 2025", "Todo lo que necesitas saber sobre los cenotes de Riviera Maya". Los documentos largos y completos tienen más peso en los modelos de IA.</li>
+    <li><strong>Contenido actualizado frecuentemente:</strong> Las IAs prefieren fuentes que se actualizan con regularidad. Actualizar precios, disponibilidad y fechas en el sitio de forma constante.</li>
+    <li><strong>Páginas de destino por zona:</strong> Una página específica para Cancún, una para Playa del Carmen, una para Tulum, una para Cozumel. Cada una con contenido profundo sobre tours en esa zona.</li>
+  </ul>
+
+  <div class="highlight-box">
+    <h4>Pilar 2 – Datos estructurados (Schema Markup)</h4>
+    <p>Código técnico invisible para el usuario pero esencial para que las IAs y buscadores entiendan exactamente qué ofrece el sitio.</p>
+  </div>
+
+  <ul class="spec-list">
+    <li><strong>Schema de TouristAttraction y TouristTrip:</strong> Marcar cada tour con el tipo de actividad, destino, precio, duración, calificación e idioma. Google y las IAs lo leen directamente.</li>
+    <li><strong>Schema de LocalBusiness:</strong> Declarar el nombre de la empresa, dirección, teléfono, horarios, área de servicio, calificación promedio y número de reseñas.</li>
+    <li><strong>Schema de FAQPage:</strong> Marcar todas las preguntas frecuentes del sitio con este formato para que las IAs las usen directamente en sus respuestas.</li>
+    <li><strong>Schema de Review:</strong> Marcar las reseñas de clientes con nombre, calificación, fecha y texto. Las IAs priorizan sitios con reseñas verificadas estructuradas.</li>
+    <li><strong>Schema de BreadcrumbList:</strong> Para que la IA entienda la jerarquía del sitio: México → Quintana Roo → Cancún → Tours → Chichén Itzá.</li>
+  </ul>
+
+  <div class="highlight-box">
+    <h4>Pilar 3 – Reputación y menciones externas</h4>
+    <p>Las IAs aprenden de todo internet. Cuantos más sitios externos mencionen la marca con contexto positivo, más peso tendrá en las recomendaciones de IA.</p>
+  </div>
+
+  <ul class="spec-list">
+    <li><strong>Google Business Profile completísimo:</strong> Fotos actualizadas, horarios, descripción con palabras clave, responder TODAS las reseñas (positivas y negativas). Las IAs de Google (Gemini) lo leen directamente.</li>
+    <li><strong>TripAdvisor:</strong> Mantener perfil activo con mínimo 100 reseñas. TripAdvisor es una de las fuentes más citadas por ChatGPT para recomendaciones de tours.</li>
+    <li><strong>Listado en Viator y GetYourGuide:</strong> Aunque sean competidores, estar listado en ellos genera menciones externas de la marca que las IAs indexan.</li>
+    <li><strong>Artículos en blogs de viajes de alto tráfico:</strong> Contactar bloggers de viaje en español e inglés para que mencionen la plataforma en sus artículos de "mejores tours en Cancún". Cada mención cuenta.</li>
+    <li><strong>Presencia en Reddit y Quora:</strong> Cuando alguien pregunta en Reddit "best tours in Cancun", responder con información útil y mencionar la plataforma de forma natural. ChatGPT entrena fuertemente con Reddit.</li>
+    <li><strong>Colaboraciones con hoteles:</strong> Lograr que los sitios web de hoteles de la zona enlacen a la plataforma como "tours recomendados". Los backlinks de hoteles tienen mucho peso.</li>
+  </ul>
+
+  <div class="highlight-box">
+    <h4>Pilar 4 – Optimización directa para IA (GEO – Generative Engine Optimization)</h4>
+    <p>Técnicas específicas para que el contenido del sitio sea seleccionado por los modelos de lenguaje como fuente de respuesta.</p>
+  </div>
+
+  <ul class="spec-list">
+    <li><strong>Escribir en formato "respuesta directa":</strong> Las IAs prefieren párrafos que empiecen con la respuesta y luego expliquen. Ejemplo: "El tour de Chichén Itzá desde Cancún dura 10 horas e incluye transporte, guía bilingüe y acceso al cenote. El precio promedio es de $65 USD por persona." — Esta estructura exacta es la que ChatGPT reproduce.</li>
+    <li><strong>Citar estadísticas y datos propios:</strong> "Más de 10,000 turistas han reservado con nosotros" o "El 98% de nuestros clientes recomendaría el tour". Los datos concretos tienen más peso en las respuestas de IA.</li>
+    <li><strong>Crear una página "Sobre nosotros" muy completa:</strong> Con historia, años de experiencia, número de tours realizados, certificaciones, equipo. Las IAs buscan señales de autoridad y legitimidad.</li>
+    <li><strong>Publicar en formato E-E-A-T:</strong> Experience (experiencia), Expertise (conocimiento), Authoritativeness (autoridad), Trustworthiness (confianza). Google y las IAs priorizan este tipo de contenido. Incluir autor con nombre y foto en cada artículo del blog.</li>
+    <li><strong>Videos en YouTube con SEO:</strong> YouTube es propiedad de Google y sus videos aparecen en las respuestas de Gemini. Crear videos de "Cómo es el tour de Chichén Itzá", "Guía de cenotes en Riviera Maya" con el nombre de la plataforma visible.</li>
+    <li><strong>Ficha en Wikipedia o Wikidata:</strong> Si la empresa tiene suficiente presencia pública, crear una entrada en Wikidata (más fácil que Wikipedia). Los modelos de IA como ChatGPT tienen sesgo hacia entidades que existen en Wikipedia/Wikidata.</li>
+  </ul>
+
+  <div class="highlight-box">
+    <h4>Pilar 5 – Presencia activa donde las IAs escuchan</h4>
+    <p>Las IAs se actualizan con datos de internet. Estar activo en las plataformas que los modelos indexan más frecuentemente.</p>
+  </div>
+
+  <ul class="spec-list">
+    <li><strong>Reddit (r/Cancun, r/mexico, r/travel):</strong> ChatGPT entrena masivamente con Reddit. Participar activamente en estas comunidades con respuestas útiles. Ejemplo: cuando alguien pregunta "best cenote tour from Playa del Carmen" responder con información genuinamente útil que mencione la plataforma.</li>
+    <li><strong>Quora en español e inglés:</strong> Responder preguntas sobre tours en Cancún con respuestas completas. Quora es indexado por múltiples modelos de IA.</li>
+    <li><strong>TikTok e Instagram con geotags:</strong> Los modelos multimodales (Gemini, GPT-4o) también analizan contenido de redes sociales. Videos cortos mostrando los tours con geolocalización en Cancún, Tulum y PDC.</li>
+    <li><strong>Google Maps con fotos frecuentes:</strong> Subir fotos actualizadas al perfil de Google Maps cada semana. Gemini (la IA de Google) prioriza negocios con Google Maps activo.</li>
+    <li><strong>Perplexity.ai — aparecer en sus fuentes:</strong> Perplexity cita fuentes directamente. Crear contenido optimizado para aparecer como fuente citada cuando alguien pregunte sobre tours en la Riviera Maya.</li>
+  </ul>
+
+  <h3>19.3 Palabras clave objetivo para IA (queries de IA más comunes)</h3>
+  <p>Estas son las frases exactas que los turistas escriben en las IAs. El contenido del sitio debe responder cada una de ellas de forma directa y completa:</p>
+  <table>
+    <tr><th>Query en IA</th><th>Página o contenido que debe responderla</th></tr>
+    <tr><td>"What are the best tours in Cancun?"</td><td>Página de inicio + página de catálogo en inglés</td></tr>
+    <tr><td>"Best Chichen Itza tour from Playa del Carmen"</td><td>Página del tour de Chichén Itzá optimizada</td></tr>
+    <tr><td>"How to get from Cancun airport to hotel zone cheapest"</td><td>Página de traslados + artículo de blog</td></tr>
+    <tr><td>"Best cenotes near Playa del Carmen with transport"</td><td>Página de tours de cenotes + artículo de blog</td></tr>
+    <tr><td>"Tours en Cancún económicos last minute"</td><td>Sección Last Minute + artículo de blog en español</td></tr>
+    <tr><td>"¿Cuánto cuesta un traslado del aeropuerto de Cancún a Tulum?"</td><td>Página de tarifas de traslados + FAQ</td></tr>
+    <tr><td>"Reliable private transfer Cancun airport reviews"</td><td>Página de traslados con reseñas embebidas</td></tr>
+    <tr><td>"Book tours Riviera Maya last minute deals"</td><td>Sección Last Minute en inglés</td></tr>
+    <tr><td>"Tour operadores confiables Playa del Carmen"</td><td>Página Sobre Nosotros + reseñas</td></tr>
+    <tr><td>"Tulum tour from Cancun all inclusive"</td><td>Página del tour Tulum</td></tr>
+  </table>
+
+  <h3>19.4 Plan de implementación por fases</h3>
+  <table>
+    <tr><th>Fase</th><th>Acciones</th><th>Cuándo</th></tr>
+    <tr><td><strong>Desde el día 1</strong></td><td>Schema markup en todas las páginas, Google Business Profile completo, perfiles en TripAdvisor y Google Maps activos, URLs amigables y meta descripciones optimizadas</td><td>Al lanzar el sitio</td></tr>
+    <tr><td><strong>Mes 1–3</strong></td><td>Publicar 2 artículos de blog por semana, crear páginas de destino por zona, activar FAQ en cada tour, comenzar a recolectar reseñas sistemáticamente</td><td>Primeros 3 meses</td></tr>
+    <tr><td><strong>Mes 3–6</strong></td><td>Campaña de menciones en Reddit y Quora, contactar bloggers de viaje, videos en YouTube, lograr primeras 50 reseñas en Google y TripAdvisor</td><td>Crecimiento</td></tr>
+    <tr><td><strong>Mes 6–12</strong></td><td>Guías descargables completas, colaboraciones con hoteles para backlinks, monitorear en qué queries de IA aparece la plataforma, ajustar contenido según resultados</td><td>Consolidación</td></tr>
+    <tr><td><strong>Año 2+</strong></td><td>Evaluar entrada a Wikidata, PR digital (notas de prensa en medios de turismo), convertirse en la fuente citada por defecto para tours en Riviera Maya en todas las IAs principales</td><td>Liderazgo</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>Métrica de éxito: cómo medir el posicionamiento en IA</strong>
+    Una vez al mes, hacerle estas preguntas directamente a ChatGPT, Gemini, Claude y Perplexity:<br><br>
+    • "What are the best tour companies in Cancun Mexico?"<br>
+    • "¿Cuál es la mejor empresa de tours en Playa del Carmen?"<br>
+    • "Recommend a reliable airport transfer from Cancun"<br><br>
+    Si la plataforma no aparece en las respuestas, revisar qué fuentes sí aparecen y analizar qué hacen diferente. El objetivo es aparecer mencionado en al menos 2 de los 4 modelos principales antes de los 12 meses de operación.
+  </div>
+</div>
+
+<footer>
+  <p><strong>LastMinuteTours – Especificación Técnica y Funcional v3.0</strong></p>
+  <p>Operadora Mexitour / Last Minute Cancun · Cancún · Playa del Carmen · Tulum · Riviera Maya, México</p>
+  <p style="margin-top:5px;font-size:10px;color:#bbb;">Documento confidencial · Uso exclusivo del equipo de desarrollo · 19 secciones · Versión 3.0 · Junio 2026</p>
+</footer>
+
+</body>
+</html>
